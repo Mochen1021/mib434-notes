@@ -1,0 +1,3302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#ffffff" />
+<title>434 国际商务复习速览与大括号台 · 国贸 + 国际投资</title>
+<style>
+:root{
+  --bg:#f4f6fa;
+  --paper:#ffffff;
+  --ink:#161e2e;
+  --sub:#556075;
+  --muted:#8792a6;
+  --line:#dde3ee;
+  --brace:#7e93b8;
+  --pri:#2557e6;
+  --pri-soft:#edf2ff;
+  --pri-border:#bfd0ff;
+  --ok:#059669;
+  --ok-soft:#ecfdf5;
+  --ok-border:#a7f3d0;
+  --side-bg:#fffcf2;
+  --side-border:#f3e2b3;
+  --side-ink:#785312;
+  --bad:#dc2626;
+  --bad-soft:#fef2f2;
+  --bad-border:#fecaca;
+  --calc:#7c3aed;
+  --calc-soft:#f5f3ff;
+  --calc-border:#ddd6fe;
+  --radius:11px;
+  --shadow:0 2px 6px rgba(15,23,42,.05), 0 1px 2px rgba(15,23,42,.04);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+
+/* ---------- 顶部控制栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  padding:10px 18px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15.5px;white-space:nowrap}
+.brand .badge{background:var(--pri);color:#fff;font-size:11px;padding:2px 7px;border-radius:6px;font-weight:700}
+.brand small{color:var(--sub);font-weight:500;font-size:12px}
+
+.lvl-group{
+  display:inline-flex;align-items:center;background:#eef2f8;padding:3px;border-radius:10px;gap:2px;
+}
+.lvl-btn{
+  padding:5px 11px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--sub);transition:.15s;white-space:nowrap;
+}
+.lvl-btn:hover{color:var(--pri)}
+.lvl-btn.active{background:var(--pri);color:#fff;box-shadow:0 2px 6px rgba(37,87,230,.28)}
+
+.tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
+.tool-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;
+  font-size:12.5px;font-weight:600;color:#334155;transition:.15s;white-space:nowrap;
+}
+.tool-btn:hover{border-color:#b8c7e6;background:#f8faff;color:var(--pri)}
+.tool-btn.on{background:var(--pri-soft);border-color:var(--pri);color:var(--pri)}
+.tool-btn.warn-on{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.tool-btn .cnt{
+  display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;
+  border-radius:99px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;
+}
+.search-input{
+  height:31px;width:162px;padding:0 10px;border:1px solid var(--line);border-radius:8px;
+  background:#fafbfd;font-size:12.5px;outline:none;transition:.15s;
+}
+.search-input:focus{border-color:var(--pri);background:#fff;width:200px}
+
+/* ---------- 第二行：进度与筛选条 ---------- */
+.subbar{
+  background:#fff;border-bottom:1px solid var(--line);
+  padding:7px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:12.5px;color:var(--sub);
+}
+.prog-wrap{display:flex;align-items:center;gap:8px;min-width:210px}
+.prog-track{width:130px;height:7px;background:#e8edf6;border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#10b981,#059669);width:0%;transition:width .3s}
+.filter-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill{
+  padding:2px 9px;border-radius:99px;border:1px solid var(--line);background:#fafbfd;
+  font-size:12px;color:var(--sub);font-weight:600;
+}
+.pill:hover{border-color:var(--pri);color:var(--pri)}
+.pill.active{background:var(--pri);border-color:var(--pri);color:#fff}
+.zoom-box{margin-left:auto;display:flex;align-items:center;gap:4px}
+.zoom-btn{padding:2px 7px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:11.5px;font-weight:600;color:var(--sub)}
+.zoom-btn.active{background:var(--pri-soft);border-color:var(--pri);color:var(--pri)}
+
+/* ---------- 主画布（大括号思维树 / 纵向速览流） ---------- */
+.stage-wrap{
+  overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;
+  padding:24px 28px 90px;min-height:calc(100vh - 102px);
+}
+.stage{
+  display:inline-block;min-width:100%;transform-origin:top left;
+}
+
+.branch{
+  display:flex;align-items:center;position:relative;
+}
+.brace-col{
+  width:34px;flex:0 0 34px;align-self:stretch;position:relative;pointer-events:none;
+}
+.brace-col svg{
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+}
+.children-col{
+  display:flex;flex-direction:column;gap:12px;padding:3px 0;
+}
+.children-col.tight{gap:9px}
+
+/* ---------- 旁白（通俗解释）显隐控制 ---------- */
+.side-hint{
+  margin-top:5px;padding:4px 8px;border-radius:6px;
+  background:var(--side-bg);border:1px dashed var(--side-border);
+  font-size:11.5px;line-height:1.45;color:var(--side-ink);
+}
+body.hide-plain .side-hint,
+body.hide-plain .detail-aside{
+  display:none !important;
+}
+body.hide-plain .node-detail{
+  width:365px;flex:0 0 365px;
+}
+
+/* ---------- L0 根节点 ---------- */
+.node-root{
+  width:210px;flex:0 0 210px;
+  background:linear-gradient(155deg,#1e3a8a,#2557e6);color:#fff;
+  border-radius:14px;padding:15px 16px;
+  box-shadow:0 8px 22px rgba(37,87,230,.24);
+}
+.node-root .tag{font-size:11px;opacity:.85;letter-spacing:.4px;margin-bottom:4px}
+.node-root h1{margin:0 0 6px;font-size:16px;line-height:1.35}
+.node-root .sub-txt{margin:0;font-size:11.8px;line-height:1.5;opacity:.9}
+.node-root .side-hint{
+  background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);color:#fff;margin-top:8px;
+}
+
+
+.node-book.theme-b2{border-color:#059669}
+.node-book.theme-b2:hover{box-shadow:0 6px 18px rgba(5,150,105,.15)}
+.node-book.theme-b2 .book-wt{background:#ecfdf5;color:#059669}
+.node-book.theme-b2 .book-foot{color:#059669}
+.node-ch.theme-b2{border-left-color:#059669;border-color:#bde8d5}
+.node-ch.theme-b2:hover{border-color:#059669}
+.node-ch.theme-b2 .expand-chip{background:#ecfdf5;color:#059669}
+.book-pills{display:inline-flex;align-items:center;gap:4px;padding:2px;background:#eef2f8;border-radius:8px}
+.bpill{padding:2px 9px;border-radius:6px;font-size:12px;font-weight:700;color:var(--sub);transition:.15s}
+.bpill:hover{color:var(--pri)}
+.bpill.active{background:#fff;color:var(--pri);box-shadow:0 1px 3px rgba(15,23,42,.08)}
+
+/* ---------- L1 书名（四大模块） ---------- */
+.node-book{
+  width:224px;flex:0 0 224px;
+  background:var(--paper);border:2px solid var(--pri);border-radius:13px;padding:11px 13px;
+  box-shadow:var(--shadow);cursor:pointer;transition:.15s;
+}
+.node-book:hover{box-shadow:0 6px 18px rgba(37,87,230,.14)}
+.node-book.locked{
+  border:1.5px dashed #cbd5e1;background:#f8fafc;cursor:default;opacity:.76;
+}
+.node-book.locked:hover{box-shadow:var(--shadow)}
+.book-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.book-title{font-weight:800;font-size:14px;color:var(--ink);line-height:1.35}
+.book-wt{font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--pri-soft);color:var(--pri);white-space:nowrap}
+.book-foot{margin-top:7px;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--pri);font-weight:600}
+
+/* ---------- L2 章节（纯规范术语） ---------- */
+.node-ch{
+  width:238px;flex:0 0 238px;
+  background:var(--paper);border:1.5px solid #cbd7f3;border-left:4px solid var(--pri);
+  border-radius:var(--radius);padding:10px 12px;
+  box-shadow:var(--shadow);cursor:pointer;transition:.15s;
+}
+.node-ch:hover{border-color:var(--pri);background:#fcfdff}
+.node-ch.done{border-left-color:var(--ok);background:#f6fef9}
+.ch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.ch-title{font-weight:800;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.ch-meta{margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:var(--muted)}
+.expand-chip{
+  display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:99px;
+  background:var(--pri-soft);color:var(--pri);font-weight:700;font-size:11px;flex-shrink:0;
+}
+
+/* ---------- L3 小节 / 考点（纯规范术语，零废话） ---------- */
+.node-sec{
+  width:258px;flex:0 0 258px;
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:10px;padding:8px 10px;
+  box-shadow:var(--shadow);cursor:pointer;transition:.15s;
+}
+.node-sec:hover{border-color:#9db6f5;background:#fcfdff}
+.node-sec.done{background:var(--ok-soft);border-color:var(--ok-border)}
+.node-sec.doubt{background:var(--bad-soft);border-color:#fca5a5}
+.sec-top{display:flex;align-items:flex-start;gap:7px}
+.chk{
+  width:17px;height:17px;flex:0 0 17px;margin-top:2px;border-radius:5px;
+  border:1.5px solid #b8c2d4;background:#fff;display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;color:#fff;transition:.15s;
+}
+.chk.checked{background:var(--ok);border-color:var(--ok)}
+.sec-main{flex:1;min-width:0}
+.sec-name{font-weight:800;font-size:13.2px;line-height:1.38;color:var(--ink)}
+.sec-sub{font-size:11.4px;color:var(--sub);margin-top:2px;line-height:1.35}
+.sec-badges{margin-top:5px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.b-lv{font-size:10.5px;font-weight:800;padding:0 5px;border-radius:4px;color:#fff}
+.b-lv.S{background:#dc2626}
+.b-lv.A{background:#d97706}
+.b-lv.B{background:#2563eb}
+.b-exam{font-size:10.5px;font-weight:600;padding:0 6px;border-radius:4px;background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
+.b-calc{font-size:10.5px;font-weight:700;padding:0 6px;border-radius:4px;background:var(--calc-soft);color:var(--calc);border:1px solid var(--calc-border)}
+.sec-acts{display:flex;align-items:center;gap:4px;margin-left:auto}
+.doubt-btn{
+  padding:2px 6px;border-radius:6px;border:1px solid var(--line);background:#fff;
+  font-size:11px;font-weight:600;color:var(--sub);transition:.15s;
+}
+.doubt-btn:hover{border-color:#fca5a5;color:var(--bad);background:#fff5f5}
+.doubt-btn.on{background:var(--bad);border-color:var(--bad);color:#fff}
+
+/* ---------- L4 详情卡：左栏=规范术语抄写区，右栏=通俗解释旁白 ---------- */
+.node-detail{
+  width:690px;flex:0 0 690px;
+  background:#fff;border:1px solid #d5dff2;border-radius:11px;
+  box-shadow:0 3px 10px rgba(15,23,42,.06);
+  display:flex;overflow:hidden;
+}
+.detail-main{
+  flex:1;min-width:0;padding:11px 13px;
+}
+.detail-aside{
+  width:305px;flex:0 0 305px;
+  background:var(--side-bg);border-left:1px dashed var(--side-border);
+  padding:11px 12px;display:flex;flex-direction:column;gap:8px;
+}
+.d-row{margin-bottom:8px}
+.d-row:last-child{margin-bottom:0}
+.d-label{
+  display:inline-block;font-size:11px;font-weight:800;padding:1px 6px;border-radius:5px;margin-bottom:4px;
+}
+.d-label.chain{background:#e0e7ff;color:#1d4ed8;border:1px solid #a5b4fc}
+.d-label.kw{background:var(--pri-soft);color:var(--pri);border:1px solid var(--pri-border)}
+.d-label.formula{background:var(--calc-soft);color:var(--calc);border:1px solid var(--calc-border)}
+.d-label.exam{background:#f1f5f9;color:#334155;border:1px solid #dbe2ee}
+.d-label.plain{background:#fef3c7;color:var(--side-ink);border:1px solid var(--side-border)}
+.chain-box{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.chain-row{
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;
+  padding:6px 8px;border-radius:8px;background:#f4f7ff;border:1px solid #cfe0ff;
+}
+.chain-node{
+  display:inline-block;padding:2px 7px;border-radius:6px;
+  background:#fff;border:1px solid #9db9ff;color:#1e3a8a;
+  font-size:12px;font-weight:700;line-height:1.4;
+}
+.chain-arrow{
+  color:#2557e6;font-weight:900;font-size:13px;line-height:1;user-select:none;
+}
+.kw-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.kw-chip{
+  display:inline-block;padding:2px 8px;border-radius:6px;
+  background:#f5f8ff;border:1px solid #c9d8ff;color:#1e3a8a;
+  font-size:12.2px;font-weight:700;line-height:1.45;
+}
+.d-formula{
+  background:var(--calc-soft);border:1px solid var(--calc-border);border-radius:8px;
+  padding:7px 9px;font-size:11.8px;line-height:1.58;color:#4c1d95;white-space:pre-line;
+}
+.d-exam{font-size:11.8px;color:#475569;line-height:1.5}
+.aside-logic{font-size:11.5px;font-weight:700;color:#92400e;line-height:1.45}
+.aside-plain{font-size:12px;line-height:1.58;color:#574018}
+.aside-kw-list{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.aside-kw-item{font-size:11.6px;line-height:1.5;color:#574018;padding:4px 7px;background:rgba(255,255,255,.72);border-radius:6px;border:1px solid rgba(243,226,179,.8)}
+.aside-kw-item b{color:#92400e}
+.d-note-row{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);display:flex;gap:6px;align-items:center}
+.d-note-input{
+  flex:1;height:28px;padding:0 8px;border:1px solid var(--line);border-radius:7px;
+  font-size:12px;background:#fafbfd;outline:none;
+}
+.d-note-input:focus{border-color:var(--bad);background:#fff}
+
+/* ---------- 🙈 默写遮罩（桌面悬停+点击，触控屏纯点击防粘连） ---------- */
+body.mask-on .maskable{
+  filter:blur(5.5px);user-select:none;transition:filter .15s;cursor:pointer;
+  border-radius:6px;
+}
+body.mask-on .maskable:not(.peek){
+  outline:1px dashed rgba(37,87,230,.28);outline-offset:2px;
+}
+@media (hover: hover){
+  body.mask-on .maskable:hover{filter:none;outline-color:transparent}
+}
+body.mask-on .maskable.peek{
+  filter:none;outline-color:transparent;
+}
+
+/* ---------- 抽屉 ---------- */
+.drawer-mask{
+  position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:50;display:none;
+}
+.drawer-mask.open{display:block}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(460px,94vw);background:#fff;z-index:60;
+  box-shadow:-8px 0 28px rgba(15,23,42,.16);
+  display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s ease;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-hd{
+  padding:14px 16px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.drawer-hd h2{margin:0;font-size:15.5px;font-weight:800}
+.drawer-bd{flex:1;overflow:auto;padding:14px 16px}
+.drawer-ft{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.btn-pri{padding:8px 14px;border-radius:9px;background:var(--pri);color:#fff;font-weight:700;font-size:13px}
+.btn-pri:hover{background:#1d4ed8}
+.btn-ghost{padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13px;color:var(--sub)}
+.btn-ghost:hover{background:#f8fafc;color:var(--ink)}
+
+.doubt-item{
+  border:1px solid var(--bad-border);background:#fffafa;border-radius:10px;padding:10px 12px;margin-bottom:10px;
+}
+.doubt-item .di-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.doubt-item .di-title{font-weight:800;font-size:13.5px;color:var(--bad)}
+.doubt-item .di-ch{font-size:11.5px;color:var(--sub);margin-top:2px}
+.doubt-item textarea{
+  width:100%;margin-top:7px;min-height:54px;padding:6px 8px;border:1px solid #f3c4c4;border-radius:7px;
+  font-size:12.5px;resize:vertical;outline:none;background:#fff;
+}
+.doubt-item textarea:focus{border-color:var(--bad)}
+
+.tpl-card{
+  border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:11px;background:#fafcff;
+}
+.tpl-card h3{margin:0 0 6px;font-size:13.5px;color:var(--pri)}
+.tpl-card p{margin:0;font-size:12.5px;line-height:1.65;color:#334155;white-space:pre-line}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#111827;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:600;
+  opacity:0;pointer-events:none;transition:.2s;z-index:80;box-shadow:0 8px 20px rgba(0,0,0,.22);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.empty-tip{
+  padding:36px 20px;text-align:center;color:var(--sub);font-size:13.5px;
+}
+
+/* =====================================================================
+   响应式双形态：纵向速览流 (mode-flow) & 手机 / iPad 专属优化
+   ===================================================================== */
+body.mode-flow .zoom-box{display:none !important}
+body.mode-flow .stage-wrap{
+  max-width:840px;margin:0 auto;overflow:visible;touch-action:manipulation;
+  padding:14px 14px calc(88px + env(safe-area-inset-bottom));
+}
+body.mode-flow .stage{
+  display:block;width:100%;min-width:0;transform:none !important;
+}
+
+.flow-root{display:flex;flex-direction:column;gap:14px}
+.flow-banner{
+  background:linear-gradient(135deg,#1e3a8a,#2557e6);color:#fff;
+  border-radius:14px;padding:13px 15px;box-shadow:0 6px 18px rgba(37,87,230,.18);
+}
+.flow-banner-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.flow-banner h1{margin:0;font-size:15.5px;line-height:1.35}
+.flow-banner-tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.18)}
+.flow-banner .side-hint{
+  background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;margin-top:8px;font-size:12px;
+}
+.flow-mask-tip{
+  display:none;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 12px;border-radius:10px;background:var(--pri-soft);border:1px solid var(--pri-border);
+  color:var(--pri);font-size:12.5px;font-weight:700;
+}
+body.mask-on .flow-mask-tip{display:flex}
+
+.flow-book{
+  background:var(--paper);border:1.5px solid #cbd7f3;border-top:4px solid var(--pri);
+  border-radius:14px;box-shadow:var(--shadow);overflow:hidden;
+}
+.flow-book.theme-b2{border-color:#bde8d5;border-top-color:#059669}
+.flow-book.locked{border:1.5px dashed #cbd5e1;border-top-style:dashed;background:#f8fafc;opacity:.82}
+.flow-book-hd{
+  padding:13px 15px;cursor:pointer;display:flex;flex-direction:column;gap:6px;
+}
+.flow-book.locked .flow-book-hd{cursor:default}
+.flow-book-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.flow-book-title{font-weight:800;font-size:15.5px;color:var(--ink);line-height:1.35}
+.flow-book-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--pri);font-weight:700}
+.flow-book.theme-b2 .flow-book-meta{color:#059669}
+.flow-book.theme-b2 .book-wt{background:#ecfdf5;color:#059669}
+.flow-chapters{
+  padding:0 11px 12px;display:flex;flex-direction:column;gap:10px;
+}
+
+.flow-ch{
+  background:#fafcff;border:1px solid #d7e2f6;border-left:4px solid var(--pri);
+  border-radius:12px;overflow:hidden;
+}
+.flow-ch.theme-b2{background:#f8fdfb;border-color:#c6ebda;border-left-color:#059669}
+.flow-ch.done{border-left-color:var(--ok);background:#f4fcf7}
+.flow-ch-hd{padding:11px 13px;cursor:pointer}
+.flow-ch-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.flow-ch-title{font-weight:800;font-size:14.2px;line-height:1.4;color:var(--ink)}
+.flow-ch-meta{margin-top:6px;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.flow-ch.theme-b2 .expand-chip{background:#ecfdf5;color:#059669}
+.flow-sections{padding:0 9px 10px;display:flex;flex-direction:column;gap:9px}
+
+.flow-sec{
+  background:#fff;border:1px solid var(--line);border-radius:11px;
+  box-shadow:0 1px 4px rgba(15,23,42,.04);overflow:hidden;
+}
+.flow-sec.done{background:var(--ok-soft);border-color:var(--ok-border)}
+.flow-sec.doubt{background:var(--bad-soft);border-color:#fca5a5}
+.flow-sec-hd{padding:11px 12px;cursor:pointer}
+.flow-sec .sec-top{gap:10px}
+.flow-sec .chk{
+  width:24px;height:24px;flex:0 0 24px;border-radius:7px;font-size:14px;margin-top:1px;
+}
+.flow-sec .sec-name{font-size:15px;line-height:1.4}
+.flow-sec .sec-sub{font-size:12.5px;margin-top:3px;line-height:1.42}
+.flow-sec .sec-badges{margin-top:8px;gap:6px}
+.flow-sec .b-lv,.flow-sec .b-exam,.flow-sec .b-calc{font-size:11px;padding:1px 7px}
+.flow-sec .doubt-btn{padding:4px 9px;font-size:12px;border-radius:7px}
+.flow-sec .expand-chip{padding:3px 9px;font-size:11.5px}
+
+.flow-detail{
+  border-top:1px dashed var(--line);background:#fcfdff;
+  padding:12px 13px;display:flex;flex-direction:column;gap:11px;
+}
+.flow-detail .d-row{margin-bottom:0}
+.flow-detail .d-label{font-size:11.5px;padding:2px 7px;margin-bottom:6px}
+.flow-detail .chain-row{padding:8px 9px;gap:5px 6px}
+.flow-detail .chain-node{font-size:13px;padding:3px 8px}
+.flow-detail .kw-chip{font-size:13px;padding:4px 9px}
+.flow-detail .d-formula{font-size:12.8px;padding:9px 11px;line-height:1.65}
+.flow-detail .d-exam{font-size:12.8px;line-height:1.6}
+.flow-aside{
+  background:var(--side-bg);border:1px dashed var(--side-border);border-radius:10px;
+  padding:11px 12px;display:flex;flex-direction:column;gap:9px;
+}
+body.hide-plain .flow-aside{display:none !important}
+.flow-aside .aside-plain{font-size:13.2px;line-height:1.65}
+.flow-aside .aside-kw-item{font-size:12.6px;line-height:1.58;padding:6px 8px}
+.flow-aside .aside-logic{font-size:12.4px}
+.flow-detail .d-note-row{margin-top:2px;padding-top:9px}
+.flow-detail .d-note-input{height:38px;padding:0 11px;font-size:14px;border-radius:9px}
+
+/* ---------- 移动端 / iPad 竖屏底部悬浮操作栏 ---------- */
+.mobile-bar{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+  box-shadow:0 -4px 18px rgba(15,23,42,.08);
+  align-items:center;justify-content:space-between;gap:6px;
+}
+.m-lvl-group{
+  display:inline-flex;align-items:center;background:#eef2f8;padding:2px;border-radius:9px;gap:2px;flex-shrink:0;
+}
+.m-lvl-btn{
+  padding:6px 8px;border-radius:7px;font-size:12px;font-weight:800;color:var(--sub);min-width:32px;text-align:center;
+}
+.m-lvl-btn.active{background:var(--pri);color:#fff;box-shadow:0 2px 5px rgba(37,87,230,.26)}
+.m-actions{display:flex;align-items:center;gap:5px;flex:1;justify-content:flex-end}
+.m-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  padding:6px 9px;border-radius:9px;border:1px solid var(--line);background:#fff;
+  font-size:12px;font-weight:700;color:#334155;white-space:nowrap;min-height:34px;
+}
+.m-btn.on{background:var(--pri-soft);border-color:var(--pri);color:var(--pri)}
+
+.desktop-hint{font-size:12px;color:var(--muted)}
+.subbar-scroll{display:contents}
+.mobile-search-row{display:none}
+
+/* ---------- 手机 & iPad 竖屏断点 (< 900px) ---------- */
+@media (max-width: 899px){
+  .topbar{padding:8px 12px;gap:7px 8px}
+  .brand{font-size:14.5px;gap:6px}
+  .brand small,.brand .brand-full{display:none}
+  .lvl-group,#plainBtn,#maskBtn,#searchInput{display:none}
+  .tools{gap:5px}
+  .tool-btn{padding:5px 8px;font-size:12px}
+
+  .subbar{padding:7px 12px;gap:7px 10px}
+  .desktop-hint{display:none}
+  .subbar-scroll{
+    display:flex;align-items:center;gap:7px;width:100%;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:1px;
+  }
+  .subbar-scroll::-webkit-scrollbar{display:none}
+  .book-pills,.filter-pills{flex-wrap:nowrap;flex-shrink:0}
+  .bpill,.pill{white-space:nowrap;padding:4px 10px;font-size:12px}
+  .prog-wrap{width:100%;min-width:0;gap:8px;font-size:12px}
+  .prog-track{flex:1;width:auto}
+
+  .mobile-search-row{display:flex;width:100%;gap:8px;align-items:center}
+  .mobile-search-input{
+    flex:1;height:36px;padding:0 11px;border:1px solid var(--line);border-radius:9px;
+    background:#fafbfd;font-size:16px;outline:none;
+  }
+  .mobile-search-input:focus{border-color:var(--pri);background:#fff}
+
+  body.mode-tree .stage-wrap{padding:14px 14px calc(92px + env(safe-area-inset-bottom))}
+  body.mode-tree .zoom-box{display:flex !important;margin-left:0}
+  .flow-detail .d-note-input{font-size:16px}
+
+  .mobile-bar{display:flex}
+  .toast{bottom:calc(68px + env(safe-area-inset-bottom))}
+  .drawer{width:min(460px,100vw)}
+  .drawer-ft{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+
+@media (min-width: 680px) and (max-width: 899px){
+  body.mode-flow .stage-wrap{padding:16px 20px calc(92px + env(safe-area-inset-bottom))}
+  .flow-sec-hd{padding:13px 15px}
+  .flow-detail{padding:14px 16px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="badge">434 国际商务</span>
+    <span class="brand-full">大括号术语框架抄写台</span>
+    <small>已解锁 2/4 册：国际贸易 + 国际投资</small>
+  </div>
+
+  <div class="lvl-group" role="group" aria-label="逐层展开控制">
+    <button class="lvl-btn" data-lvl="1" title="只看四大模块书名">L1 书名</button>
+    <button class="lvl-btn" data-lvl="2" title="展开大括号看规范章节名">L2 章节</button>
+    <button class="lvl-btn active" data-lvl="3" title="展开章节看规范小节/理论术语">L3 小节术语</button>
+    <button class="lvl-btn" data-lvl="4" title="展开因果链与核心关键词（附通俗旁白）">L4 详卡关键词</button>
+  </div>
+
+  <div class="tools">
+    <input id="searchInput" class="search-input" type="search" placeholder="搜索术语/公式/年份…" />
+    <button id="viewToggleBtn" class="tool-btn" title="切换横向大括号树与纵向速览流">📱 速览流</button>
+    <button id="plainBtn" class="tool-btn on" title="切换显示或隐藏通俗大白话旁白">💬 旁白解释：开</button>
+    <button id="maskBtn" class="tool-btn" title="模糊核心细节，点击可单独揭晓自检">🙈 默写遮罩</button>
+    <button id="tplBtn" class="tool-btn" title="查看主观题考场作答模板">⚡ 模板</button>
+    <button id="doubtDrawerBtn" class="tool-btn">❓ 不会 <span id="doubtCnt" class="cnt">0</span></button>
+  </div>
+</header>
+
+<div class="subbar">
+  <div class="subbar-scroll">
+    <div class="book-pills" role="group" aria-label="书目聚焦切换">
+      <button class="bpill active" data-book="all">📚 全部(2册)</button>
+      <button class="bpill" data-book="b1">📘 国际贸易</button>
+      <button class="bpill" data-book="b2">📗 国际投资</button>
+    </div>
+
+    <div class="filter-pills">
+      <button class="pill active" data-filter="all">全部术语</button>
+      <button class="pill" data-filter="S">🔥 S级高频</button>
+      <button class="pill" data-filter="calc">🧮 计算公式</button>
+      <button class="pill" data-filter="doubt">❓ 只看不会</button>
+    </div>
+  </div>
+
+  <div class="mobile-search-row">
+    <input id="mobileSearchInput" class="mobile-search-input" type="search" placeholder="🔍 搜索术语、公式、理论名或年份…" />
+  </div>
+
+  <div class="prog-wrap">
+    <span id="progLabel">📊 已掌握：</span>
+    <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+    <b id="progTxt" style="color:var(--ok)">0 / 0</b>
+  </div>
+
+  <span class="desktop-hint">💡 主干全是考场规范术语；通俗理解放在淡黄旁白栏，可一键隐藏或开启遮罩背诵。</span>
+
+  <div class="zoom-box">
+    <span>缩放</span>
+    <button class="zoom-btn" data-zoom="0.75">75%</button>
+    <button class="zoom-btn" data-zoom="0.85">85%</button>
+    <button class="zoom-btn active" data-zoom="1">100%</button>
+    <button class="zoom-btn" data-zoom="1.12">112%</button>
+  </div>
+</div>
+
+<main class="stage-wrap">
+  <div id="stage" class="stage"></div>
+</main>
+
+<!-- 不会问题提问箱 -->
+<div id="drawerMask" class="drawer-mask"></div>
+<aside id="doubtDrawer" class="drawer" aria-label="不会的问题清单">
+  <div class="drawer-hd">
+    <h2>❓ 我的「不会 / 存疑」问题清单</h2>
+    <button class="btn-ghost" style="padding:4px 10px" id="closeDoubtBtn">关闭</button>
+  </div>
+  <div id="doubtBody" class="drawer-bd"></div>
+  <div class="drawer-ft">
+    <button id="clearDoubtBtn" class="btn-ghost">清空清单</button>
+    <button id="copyDoubtBtn" class="btn-pri">📋 一键复制发回对话框讨论</button>
+  </div>
+</aside>
+
+<!-- 考场作答模板抽屉 -->
+<aside id="tplDrawer" class="drawer" aria-label="434考场作答模板">
+  <div class="drawer-hd">
+    <h2>⚡ 434 主观题考场作答模板（名解 / 计算 / 简答 / 论述）</h2>
+    <button class="btn-ghost" style="padding:4px 10px" id="closeTplBtn">关闭</button>
+  </div>
+  <div class="drawer-bd">
+    <div class="tpl-card">
+      <h3>一、名词解释（5 分 · 3 句模板）</h3>
+      <p>① 定性：提出者 + 规范定义（1 句精准概括）。
+② 拆解：核心要素 / 阶段 / 分类 / 计算公式。
+③ 升华：经济意义、作用机制或理论局限性。</p>
+    </div>
+    <div class="tpl-card">
+      <h3>二、计算题（10~15 分 · 已解锁 3 类必考公式）</h3>
+      <p>① 有效保护率（ERP）：
+自由贸易增值 V0 = 最终品价 - 投入品价；关税后增值 V1 = 最终品税后价 - 投入品税后价
+ERP = (V1 - V0) / V0 × 100%（成品税率 > 原料税率 ⇒ ERP > 名义税率）
+
+② 比较优势与机会成本：
+分别计算两国生产 1 单位甲商品所放弃的乙商品数量（机会成本），机会成本较低者具比较优势。
+
+③ 跨国经营指数（TNI）：
+TNI = (国外资产/总资产 + 国外销售额/总销售额 + 国外雇员数/总雇员数) ÷ 3 × 100%</p>
+    </div>
+    <div class="tpl-card">
+      <h3>三、简答题（10 分 · 分点术语骨架）</h3>
+      <p>开头：1 句话界定核心概念。
+主体：① ② ③ ④ 分点作答，每点首句先亮「核心专业术语小标题」，后接 1~2 句原理阐释。
+结尾：1 句辩证总结或现实评价。</p>
+    </div>
+    <div class="tpl-card">
+      <h3>四、论述题（20 分 · 四维结构模板）</h3>
+      <p>第一段【理论定性】：明确概念与底层理论基础。
+第二段【作用机理 / 演进逻辑】：分层次或分阶段剖析传导路径。
+第三段【多维影响（利弊并举）】：宏观（国家/贸易格局）+ 中观（行业/价值链）+ 微观（企业/消费者），正面效应与潜在挑战并重。
+第四段【对策建议】：政府制度与规则建设 + 企业技术创新与合规多元布局。</p>
+    </div>
+  </div>
+  <div class="drawer-ft">
+    <button id="closeTplBtn2" class="btn-pri">关闭</button>
+  </div>
+</aside>
+
+<div id="toast" class="toast"></div>
+
+<!-- 手机 / iPad 竖屏底部快捷操作栏 -->
+<nav class="mobile-bar" aria-label="移动端快捷学习栏">
+  <div class="m-lvl-group" role="group" aria-label="层级切换">
+    <button class="m-lvl-btn" data-lvl="1">L1</button>
+    <button class="m-lvl-btn" data-lvl="2">L2</button>
+    <button class="m-lvl-btn active" data-lvl="3">L3</button>
+    <button class="m-lvl-btn" data-lvl="4">L4</button>
+  </div>
+  <div class="m-actions">
+    <button id="mMaskBtn" class="m-btn">🙈 遮罩</button>
+    <button id="mPlainBtn" class="m-btn on">💬 白话</button>
+    <button id="mViewBtn" class="m-btn">🌳 树图</button>
+  </div>
+</nav>
+
+<script>
+/* =====================================================================
+   数据区：434 国际商务专业基础 · 纯规范术语主干 + 侧边通俗旁白
+   ===================================================================== */
+const BOOK1_CHAPTERS = [
+  {
+    id: 'c1',
+    title: '第一章 国际贸易理论',
+    whyPlain: '演进主线：重商主义 → 古典 → 新古典(翻车) → 新贸易/新新贸易 ＋ 保护贸易理论暗线',
+    sections: [
+      {
+        id: 't01', lv: 'A', exam: '理论起点',
+        name: '重商主义',
+        sub: '早期货币平衡论 / 晚期贸易平衡论',
+        logic: '起点：将货币（金银）视为唯一财富的零和博弈观',
+        plain: '古代守财奴思维，觉得世界金银总量固定，拼命卖货出去、少买外国货，把金银锁进国库。',
+        kwPlain: [
+          ['零和博弈', '像分一块固定大小的蛋糕（全球金银总量不变），你多拿一块我就必少一块，所以觉得国际贸易是你死我活的抢钱游戏。'],
+          ['早期：货币平衡论', '最死板的守财奴：要求“每一笔”交易都只准金银流进、严禁金银流出，甚至立法禁止商人带现金出国买货。'],
+          ['晚期：贸易平衡论', '聪明一点的守财奴：允许先花钱买外国原料或商品（局部逆差），只要最终卖出去赚回的总钱数大于花出去的（总体顺差）就行。'],
+          ['奖出限入', '政府用补贴、退税鼓励出口，同时用高关税和禁令卡死进口，千方百计把金银留在国内。']
+        ],
+        chains: [
+          ['金银即唯一财富', '全球财富总量固定（零和博弈）', '国家干预、奖出限入', '追求顺差以积累金银']
+        ],
+        keywords: ['早期：货币平衡论（禁止货币外流）', '晚期：贸易平衡论（允许局部逆差、追求总体顺差）', '局限：财富局限于流通领域，忽视生产效率'],
+        examTip: '常作为古典自由贸易理论的对比参照；注意区分早期与晚期观点差异。'
+      },
+      {
+        id: 't02', lv: 'S', exam: '19论述',
+        name: '绝对优势理论',
+        sub: '亚当·斯密 · 古典贸易理论',
+        logic: '修正重商主义：论证自由贸易是正和双赢',
+        plain: '张三做鞋最快、李四酿酒最快，各干拿手绝活再互换，双方鞋和酒都变多。',
+        kwPlain: [
+          ['劳动生产率绝对差异', '同样花 1 小时，甲国做出来的鞋子数量直接比乙国多（或做 1 双鞋花的工时更少）。'],
+          ['自然优势 / 获得性优势', '自然优势是老天赏饭（气候、矿产）；获得性优势是后天练出的技能、工艺和设备。'],
+          ['正和博弈（双赢）', '分工后总蛋糕变大了，交换让两国消费都增加，不再是你赚我就亏的零和抢钱。']
+        ],
+        chains: [
+          ['自然优势 / 获得性优势', '劳动生产率绝对差异', '单位劳动成本更低', '专业化分工并出口', '正和博弈（互利双赢）']
+        ],
+        keywords: ['亚当·斯密提出', '自由贸易理论基础', '局限：无法解释一国全无绝对优势时的贸易'],
+        examTip: '19年论述考“比较分析亚当·斯密与大卫·李嘉图的国际贸易理论”，需答清假设、内容、贡献与局限。'
+      },
+      {
+        id: 't03', lv: 'S', exam: '19论述 · 必考计算', calc: true,
+        name: '比较优势理论（比较成本说）',
+        sub: '大卫·李嘉图 · 机会成本',
+        logic: '修补绝对优势漏洞：解决全无绝对优势国家的贸易依据',
+        plain: '全能律师打字和办案都比实习生快，但仍雇实习生打字——因为花1小时打字放弃的办案收入（机会成本）太大。穷国挑“相对最不笨”的活干照样双赢。',
+        kwPlain: [
+          ['机会成本', '为了生产 1 件 A 商品，必须放弃生产多少件 B 商品（放弃的最大代价越小，越划算）。'],
+          ['劳动生产率相对差异', '不直接跨国比谁快，而是比“在自己国内，做 A 相对做 B 划不划算”。'],
+          ['两利相权取其重，两弊相权取其轻', '富国挑优势最大的那件干，穷国挑劣势最小的那件干，双方交换都能多拿货。']
+        ],
+        chains: [
+          ['劳动生产率相对差异（一国内两品互比）', '生产机会成本更低', '两利相权取其重，两弊相权取其轻', '专业化分工交换', '双方均获贸易利益']
+        ],
+        keywords: ['大卫·李嘉图提出', '局限：静态2×2假设、要素不流动、未说明贸易利益分配'],
+        formula: '【机会成本比较优势计算】\n例：甲国生产1布需2h、1酒需4h；乙国生产1布需6h、1酒需8h。\n• 甲国1布的机会成本 = 2/4 = 0.5酒；乙国1布 = 6/8 = 0.75酒\n• 0.5 < 0.75 → 甲国在布上有比较优势，乙国在酒上有比较优势。',
+        examTip: '与绝对优势的核心区别：比较方法（国与国同品比 vs 一国内两品比）与适用范围。'
+      },
+      {
+        id: 't04', lv: 'S', exam: '14简答',
+        name: '要素禀赋理论（H-O 模型）',
+        sub: '赫克歇尔-俄林 · 新古典贸易理论',
+        logic: '追问比较优势根源：从单一劳动拓展到多生产要素禀赋差异',
+        plain: '家里有啥“矿”（人多还是钱多）就干啥活：人多钱少出口劳动密集型衣服，钱多人少出口资本密集型机器。',
+        kwPlain: [
+          ['要素禀赋', '一个国家家里劳动力、资本、土地等生产资源的相对充裕程度（看“资本/劳动”比例，不看绝对总数）。'],
+          ['要素密集度', '造 1 件某商品主要靠砸钱买机器（资本密集型）还是主要靠人海战术（劳动密集型）。'],
+          ['要素价格均等化（H-O-S）', '自由贸易后，人多国拼命造衣服会推高本国工资、资本国工资相对回落，长期两国同质要素报酬趋于拉平。']
+        ],
+        chains: [
+          ['要素禀赋差异（相对丰裕度）', '要素相对价格差异', '生产成本与商品价格差异', '出口丰裕要素密集品、进口稀缺要素密集品', '要素价格均等化（H-O-S）']
+        ],
+        keywords: ['赫克歇尔-俄林提出', '要素密集度（资本-劳动比率）', '贡献：从单一劳动拓展到多要素', '局限：忽略需求、无法解释发达国家间贸易'],
+        examTip: '14年简答原题！规范结构：核心内容（价格差→成本差→禀赋与密集度差）+ 贡献 + 局限。'
+      },
+      {
+        id: 't05', lv: 'A', exam: '高频名解',
+        name: '里昂惕夫之谜（里昂惕夫悖论）',
+        sub: 'H-O 模型的实证检验反例',
+        logic: '实证挑战 H-O 模型，催生现代新贸易理论',
+        plain: '按 H-O 理论，最有钱的美国本该出口机器；结果里昂惕夫一算账，美国出口的居然大多更费人工，理论当场翻车。',
+        kwPlain: [
+          ['投入-产出分析法', '把生产出口货和进口替代品所需的全部资本、人工列成账本精确核算的统计工具。'],
+          ['高人力资本解释', '1 个美国熟练工程师背后凝结了大量教育培训投资，其实属于“高技术/人力资本”，不能当普通苦力算。']
+        ],
+        chains: [
+          ['H-O预期：资本丰裕的美国应出口资本密集品', '投入-产出实证检验：美反而出口劳动密集品、进口资本密集品', '悖论倒逼理论修正与新贸易理论诞生']
+        ],
+        keywords: ['主要解释：高人力资本差异', '研发技术优势', '自然资源密集度', '美国贸易壁垒'],
+        examTip: '名解 3 句法：H-O 预期 → 里昂惕夫相反实证结果 → 核心解释（高人力资本）。'
+      },
+      {
+        id: 't06', lv: 'S', exam: '19名解 · 21/23/25简答',
+        name: '产业内贸易理论（vs 产业间贸易）',
+        sub: '克鲁格曼 · 规模经济与不完全竞争',
+        logic: '解释要素禀赋相似的发达国家为何双向进出口同类产品',
+        plain: '德日都是发达国，却既互相出口汽车又互相进口汽车：因为奔驰宝马和丰田本田款式不同、大厂扩产摊薄成本、顾客爱多样化、零件跨国流转。',
+        kwPlain: [
+          ['产业内 vs 产业间贸易', '产业间是“我只卖布、你只卖酒”（不同行业单向流）；产业内是“德日互卖汽车”（同一行业双向买卖）。'],
+          ['产品差异化（异质性）', '同属汽车，但品牌、款式、油耗、售后不同，各自圈住不同喜好的买家。'],
+          ['规模经济（报酬递增）', '产量越大，分摊到每辆车的研发模具固定成本越低，单车成本越便宜。'],
+          ['全球价值链（GVC）', '同一辆车的发动机、芯片、座椅在不同国家分工生产、多次跨境来回运。']
+        ],
+        chains: [
+          ['产品差异化 + 规模经济（报酬递增降均成本）+ 消费者多样偏好 + GVC中间品分工', '要素禀赋相似国家在同产业内专业化分工', '同一产业双向进出口（产业内贸易）']
+        ],
+        keywords: ['对比：产业间贸易（同一产业单向流动/垂直贸易）', '前提：不完全竞争市场'],
+        examTip: '超高频核心！25年与23年均考简答「产业内贸易发生的原因」，19年考名解「产业间贸易」。'
+      },
+      {
+        id: 't07', lv: 'S', exam: '17名解 · 20/21简答',
+        name: '产品生命周期理论（PLC）',
+        sub: '雷蒙德·弗农 · 动态技术差距',
+        logic: '引入时间与技术扩散，打通国际贸易与国际直接投资（FDI）',
+        plain: '像早期智能手机：刚发明在美国研发试产→卖火了去欧洲日韩建厂→技术烂大街后搬去发展中国家生产，最后发明国反过来靠进口。',
+        kwPlain: [
+          ['导入期（创新）', '技术刚研发、未定型，必须紧靠研发人员和高收入尝鲜买家，只在发明国生产并小量出口。'],
+          ['成长期/成熟期', '工艺定型、外国出现模仿者，发明国干脆去欧洲日韩等发达国建厂（FDI）抢市场。'],
+          ['衰退期（标准化）', '技术彻底公开烂大街，拼的是谁人工便宜，生产转移到发展中国家并返销发明国。']
+        ],
+        chains: [
+          ['导入期：创新国技术垄断并出口', '成长期：技术扩散、赴一般发达国FDI', '成熟/衰退期：产品标准化、转移至低成本发展中国家并返销创新国']
+        ],
+        keywords: ['美国经济学家弗农', '三阶段分法：创新 → 成熟 → 标准化', '核心：比较优势随技术扩散动态转移'],
+        examTip: '17年名解、20/21年简答；横跨贸易与投资两模块的枢纽理论。'
+      },
+      {
+        id: 't08', lv: 'A', exam: '21真题',
+        name: '国家竞争优势理论（钻石模型）',
+        sub: '迈克尔·波特',
+        logic: '从产业竞争系统维度解释一国特定产业的全球主导优势',
+        plain: '一国某行业称霸世界，靠本土 4 颗钻石打配合：高级人才基建、挑剔本国买家、扎堆上下游配套、国内同行内卷，加机遇与政府。',
+        kwPlain: [
+          ['高级生产要素', '不是矿产苦力这种天生初级要素，而是靠后天砸钱培养的科研人才、5G网络与高校。'],
+          ['挑剔的需求条件', '本国消费者越懂行、越挑剔，越能逼着本国企业提前打磨出世界级好产品。'],
+          ['同业竞争', '国内同行卷得越狠，活下来的王者出海越所向披靡。']
+        ],
+        chains: [
+          ['四大决定因素良性互动 + 机遇与政府催化', '本土产业集群高效升级', '形成动态国家竞争优势']
+        ],
+        keywords: ['决定因素①：生产要素（初级/高级）', '决定因素②：国内需求条件', '决定因素③：相关与支持性产业', '决定因素④：企业战略、结构与同业竞争', '辅助变量：机遇与政府'],
+        examTip: '背熟“4 大决定因素 + 2 大辅助变量”即可稳定应对简答或论述。'
+      },
+      {
+        id: 't09', lv: 'B', exam: '前沿拓展',
+        name: '新新贸易理论（企业异质性模型）',
+        sub: '梅里茨（Melitz）',
+        logic: '将分析视角从国家、产业下沉至微观企业生产率差异',
+        plain: '出海做买卖有高额固定门票费（渠道、认证），所以同行业里只有生产率最高的大厂能出口，小厂只能内销。',
+        kwPlain: [
+          ['企业异质性', '同行业企业并不是一模一样的，每家厂的赚钱效率（生产率）天差地别。'],
+          ['出口固定沉没成本', '打通海外渠道、过各国认证、建售后的先期大额投入，一旦花了就收不回来。']
+        ],
+        chains: [
+          ['微观企业异质性（生产率差异）+ 出口固定沉没成本', '高生产率企业出口 / 低生产率企业内销或退出', '贸易自由化促资源向高效率企业再配置']
+        ],
+        keywords: ['梅里茨（Melitz）提出', '视角下沉至企业微观层面'],
+        examTip: '适合作为贸易理论演变论述题的收尾加分点。'
+      },
+      {
+        id: 't10', lv: 'A', exam: '保护暗线①',
+        name: '幼稚产业保护理论',
+        sub: '汉密尔顿 / 弗里德里希·李斯特',
+        logic: '保护贸易暗线起点：防御性、有期限地扶植新兴工业',
+        plain: '小树苗刚发芽不搭温室会被大树抢光阳光，先用关税保护一下，等长成参天大树再拆棚自由竞争。',
+        kwPlain: [
+          ['动态比较优势', '别只看眼前弱，要看培养几年后它能不能长出未来竞争力（保护“生产力”而不是保护落后）。'],
+          ['有选择、有期限', '只保护有潜力的新兴工业（不保护农业和没救的夕阳厂），且长大后必须撤销关税。']
+        ],
+        chains: [
+          ['新兴工业具潜在动态比较优势但尚弱小', '关税实施有选择、有期限的防御性保护', '培育本土生产力与规模', '成熟后撤除保护参与自由竞争']
+        ],
+        keywords: ['李斯特“生产力论”', '保护对象：有潜力的幼稚工业（非农业/夕阳业）', '性质：防御性、有期限'],
+        examTip: '注意与凯恩斯超保护对比：保护对象（弱小 vs 成熟垄断）、性质（防御 vs 进攻）。'
+      },
+      {
+        id: 't11', lv: 'S', exam: '20简答 · 22论述',
+        name: '超保护贸易理论与对外贸易乘数',
+        sub: '凯恩斯及后凯恩斯主义',
+        logic: '保护暗线②：大萧条下以贸易顺差拉动有效需求与就业',
+        plain: '大萧条大家没活干，多出口 1 块钱像推倒多米诺骨牌，出口工人花钱→菜贩再花钱，国民收入成倍放大；进口像漏水，所以要奖出限入。',
+        kwPlain: [
+          ['进攻性保护', '不再只护弱小幼稚厂，连已经很强的垄断大厂也要保护，目的是抢占外国市场。'],
+          ['对外贸易乘数', '每多出口 1 元，经过全社会一轮轮“赚钱→花钱→别人再赚钱”的连锁反应，最终国民总收入增加好几倍。'],
+          ['边际储蓄/进口倾向（s / m）', '大家每多赚 1 元里，存进银行不花的比例叫 s，拿去买外国货漏出境外的比例叫 m；漏得越少，乘数放大倍数越大！']
+        ],
+        chains: [
+          ['1930s大萧条有效需求不足', '进攻性奖出限入扩大顺差', '经对外贸易乘数 K=1/(s+m) 放大', '国民收入与就业成倍增长']
+        ],
+        keywords: ['保护对象扩大至成熟与垄断工业', '投资乘数与贸易乘数机理', '局限：以邻为壑、易引发关税报复与贸易战'],
+        formula: '【对外贸易乘数公式】\nK = 1 / (边际储蓄倾向 s + 边际进口倾向 m)\nΔY = K × (ΔI + ΔX)\n前提：s + m < 1 时，扩大出口/顺差可成倍增加国民收入与就业。',
+        examTip: '20年简答考对外贸易乘数，22年论述考凯恩斯超保护的意义与局限。'
+      },
+      {
+        id: 't12', lv: 'S', exam: '15简答 · 23论述',
+        name: '战略性贸易政策理论',
+        sub: '布兰德、斯潘塞、克鲁格曼',
+        logic: '保护暗线③：寡头不完全竞争下的政府干预与利润转移',
+        plain: '波音 vs 空客这种全球仅两三家巨头垄断的暴利行业，政府补贴本国大厂抢先占市场，就能把外国巨头的超额利润抢过来，并带飞上下游科技产业。',
+        kwPlain: [
+          ['不完全竞争（寡头）', '全世界就两三家大巨头垄断定价，售价远高于成本，存在暴利（超额垄断利润）。'],
+          ['利润转移理论', '政府用补贴帮本国巨头抢先把对手挤出市场，把原本外国巨头赚的暴利转移到本国口袋。'],
+          ['外部经济理论', '高科技大厂的研发人才和供应链外溢，顺带把本国上下游一串配套产业全带飞。']
+        ],
+        chains: [
+          ['不完全竞争寡头市场 + 规模经济', '政府补贴/保护扶植战略性产业抢占份额', '利润转移（夺取外国寡头超额利润）+ 外部经济（技术溢出带动关联产业）']
+        ],
+        keywords: ['战略产业4标准：大内部规模经济 / 大外部规模经济 / 出口垄断潜力 / 高新技术与基础工业', '局限：政府难精准识别、易引贸易报复'],
+        examTip: '15年简答、23年论述原题！两大支柱理论 + 4 条判定标准为必背采分点。'
+      }
+    ]
+  },
+  {
+    id: 'c2',
+    title: '第二章 国际贸易政策与壁垒',
+    whyPlain: '政策工具箱：关税措施 → 非关税壁垒 → 贸易救济三件套 → 出口鼓励与管制',
+    sections: [
+      {
+        id: 'p01', lv: 'A', exam: '19名解 · 22名解',
+        name: '海关税则与关税计征方式',
+        sub: '海关税则 / 从量税 / 从价税',
+        logic: '关税制度的基础规则与计征标准',
+        plain: '海关税则是海关的“收费价目表”；从量税按斤按件收，从价税按货物总价抽百分比。',
+        kwPlain: [
+          ['单式 vs 复式税则', '单式是“一刀切”对所有国家收同一种税率；复式是“看人下菜碟”，对友邦给优惠税率、对普通国收普通税率。'],
+          ['从量税（按件/重量）', '不管这批酒卖 10 块还是 100 块，每瓶固定收 2 元税；所以便宜货税负重、涨价时保护力变弱。'],
+          ['从价税（按货价比例）', '按货物总价固定抽成（如 10%），货越贵收得越多，税负更公平。'],
+          ['间接税（转嫁）', '表面海关找进口商收钱，但进口商会把税费加到售价里，最后还是由买东西的消费者买单。']
+        ],
+        chains: [
+          ['商品价格上涨', '从量税实际税负相对下降', '财政收入与保护作用减弱（反之降价时保护增强）']
+        ],
+        keywords: ['海关税则：单式税则 / 复式税则', '从量税：按数量/重量/体积计征（通关快、抑制低价货强）', '从价税：按完税价格百分比计征（税负公平、随价同步）', '关税特点：间接税、流转税、海关征收'],
+        examTip: '19年名解考「从量税」（务必写出优缺点），22年名解考「海关税则」。'
+      },
+      {
+        id: 'p02', lv: 'S', exam: '16/20名解 · 22简答 · 24计算', calc: true,
+        name: '名义保护率与有效保护率（ERP）',
+        sub: '关税结构对加工增值的真实保护程度',
+        logic: '揭示最终品与中间投入品税率差形成的“关税升级”保护效应',
+        plain: '工厂要买进口零件组装成品！对成品收 50% 重税、对零件只收 10% 轻税，本国工厂赚的“加工增值”会暴涨 76.7%，远高于 50% 的表面税率。',
+        kwPlain: [
+          ['名义关税率', '税则表上明晃晃写着的最终成品税率（比如进口整车收 50%），没把进口零件的税算进去。'],
+          ['加工增值（V0 / V1）', '工厂卖整车的钱减去买进口零件的成本，也就是本国车厂真正自己干活赚到的“加工差价”。'],
+          ['关税升级（阶梯关税）', '国家故意对原材料收极低税甚至免税、对半成品收中税、对成品收高税，把本国加工厂的真实保护率放大！'],
+          ['负保护', '万一国家搞反了，对进口零件收的税比进口整车还高，本国车厂买零件贵死、卖车又涨不了价，反而是在坑本国工厂。']
+        ],
+        chains: [
+          ['最终品名义税率 > 中间投入品名义税率（关税升级）', '保护后加工增值 V1 大幅高于自由贸易增值 V0', '有效保护率 ERP = (V1-V0)/V0 > 名义税率']
+        ],
+        keywords: ['名义关税率：税则规定的最终品税率', '反向推论：若投入品税率高于成品，可能产生负保护', '政策含义：对原材料征税等于向本国下游加工业征税'],
+        formula: '【24年真题计算母题】\n条件：自由贸易下汽车10万、进口原材料4万；对汽车征50%关税，原材料征10%关税。\n① 自由贸易增值 V0 = 10 - 4 = 6（万）\n② 关税后汽车价 = 10×(1+50%) = 15；原材料价 = 4×(1+10%) = 4.4\n③ 关税后增值 V1 = 15 - 4.4 = 10.6（万）\n④ 有效保护率 ERP = (10.6 - 6) / 6 = 4.6 / 6 ≈ 76.67%（> 名义关税率50%）',
+        examTip: '16/20名解、22简答、24计算高频连考！公式、计算步骤与政策结论三位一体。'
+      },
+      {
+        id: 'p03', lv: 'B', exam: '效应分析',
+        name: '关税的经济福利效应与最优关税',
+        sub: '局部均衡效应 / 小国 vs 大国',
+        logic: '评估加征关税对消费者、生产者、政府及国家净福利的分配影响',
+        plain: '加关税进口货变贵：消费者亏钱、国内工厂多卖、海关收税；小国压不动世界价格总账必亏，大国能压低进口价从而存在最优关税。',
+        kwPlain: [
+          ['生产扭曲 / 消费扭曲', '关税把本来高成本的低效国内厂养活了（生产浪费），又把本来买得起的消费者吓退不买了（消费损失），这两块谁也没赚到，叫无谓损失。'],
+          ['贸易条件效应（大国）', '大国是个超级大买家，一加关税减少采购，外国卖家为了保住大客户被迫降价，等于让外国人替我们分摊了部分关税！'],
+          ['最优关税', '大国慢慢调高关税，直到“压价赚的好处”刚好超过“国内扭曲的损失”达到最大值时的那个税率（但前提是外国不报复）。']
+        ],
+        chains: [
+          ['小国加征关税', '国内涨价、生产者获益与税收 < 消费者受损', '净福利下降（生产扭曲 + 消费扭曲）'],
+          ['大国加征关税减少进口需求', '压低世界价格（贸易条件改善）', '存在使本国净福利最大化的最优关税']
+        ],
+        keywords: ['四大局部效应：消费效应 / 生产效应 / 财政收入效应 / 贸易条件效应', '前提限制：最优关税易招致他国贸易报复'],
+        examTip: '分析关税政策利弊时按“消费者—生产者—政府—国家整体”四主体展开。'
+      },
+      {
+        id: 'p04', lv: 'S', exam: '14名解 · 18简答 · 22名解',
+        name: '非关税壁垒（NTBs）',
+        sub: '概念、分类、特点与贸易影响',
+        logic: '多边关税大幅削减后，各国转向更隐蔽灵活的非关税保护工具',
+        plain: '关税之外所有变着花样卡外国货进门的招数（限量、卡外汇、严检、繁琐通关），比关税更隐蔽、更难对付。',
+        kwPlain: [
+          ['直接 vs 间接非关税壁垒', '直接是明牌卡数量（配额、许可证）；间接是不说限量，但靠拖延通关、挑质检毛病、政府只买国货等方式让你进不来。'],
+          ['隐蔽性与歧视性', '关税税率公开透明大家看得见；非关税壁垒常藏在繁琐行政法规里，可以偷偷专门针对某一国商品卡脖子。'],
+          ['对发展中国家冲击更大', '发达国家常用苛刻技术、环保标准卡农产品和纺织品，而这些正好是发展中国家的主打出口货。']
+        ],
+        chains: [
+          ['GATT/WTO 多边关税大幅削减', '各国转向更隐蔽、灵活、歧视性的非关税壁垒', '阻碍全球贸易增速，农产品与劳动密集品（发展中国家）受损最重']
+        ],
+        keywords: ['定义：关税以外的一切限制进口措施', '直接限制：进口配额、“自动”出口配额、进口许可证', '间接限制：外汇管制、技术壁垒、绿色壁垒、政府采购、海关估价'],
+        examTip: '14/22年名解、18年简答原题！简答务必分维度写清对总量、商品结构与地理方向的影响。'
+      },
+      {
+        id: 'p05', lv: 'S', exam: '15名解',
+        name: '进口配额与“自动”出口配额制',
+        sub: '直接数量限制措施',
+        logic: '直接限定进口数量或金额上限，比关税保护效果更绝对',
+        plain: '进口配额是进口国硬性划红线“今年最多进1万辆”；“自动”出口配额是出口国迫于压力自己给自己限量。',
+        kwPlain: [
+          ['全球配额 vs 国别配额', '全球配额是先到先得抢光为止；国别配额是按国家分好名额（给甲国5千辆、乙国3千辆），带明显歧视性。'],
+          ['绝对配额 vs 关税配额', '绝对配额超额 1 件都绝对不准进；关税配额超额了还能进，但要交天价惩罚性高关税。'],
+          ['“自动”出口配额', '加引号因为根本不是自愿！是出口国怕进口国翻脸搞更狠的制裁，被迫签协议“自觉”限制出口数量。']
+        ],
+        chains: [
+          ['直接限定进口数量或金额上限', '阻断价格自动调节机制', '保护效果比关税更绝对且更具歧视性']
+        ],
+        keywords: ['绝对配额：全球配额 / 国别配额', '关税配额：限额内优惠税率 / 超额高税或附加税', '“自动”出口配额：迫于进口国压力自限（协定 / 非协定）'],
+        examTip: '15年名解原题！写全定义 + 绝对配额与关税配额分类。'
+      },
+      {
+        id: 'p06', lv: 'S', exam: '19简答 · 21真题',
+        name: '外汇管制',
+        sub: '数量性 / 成本性 / 混合性外汇管制',
+        logic: '通过控制外汇供给额或实行差别汇率，从结算端抑制进口',
+        plain: '出口外汇必须上交银行，进口商想买外国货要审批买汇——不批额度或给高价汇率，直接从钱袋子卡死进口。',
+        kwPlain: [
+          ['数量性外汇管制', '国家垄断所有外汇买卖，进口商买货得打报告批外汇额度，想限制哪种进口就不给你批钱。'],
+          ['成本性外汇管制（复汇率）', '对不同商品给不同汇率：买急需机器按 1美元=7元 便宜换汇，买奢侈品按 1美元=12元 天价换汇，用高成本劝退进口！'],
+          ['混合性外汇管制', '既卡审批额度，又同时实行差别复汇率，双管齐下。']
+        ],
+        chains: [
+          ['数量性外汇管制：集中结汇 + 审批分配外汇额度', '直接压缩进口购汇规模以限制进口'],
+          ['成本性外汇管制：实行复汇率制', '对限制进口品适用高价外汇', '抬高进口成本以抑制进口']
+        ],
+        keywords: ['混合性外汇管制（数量 + 成本双管齐下）', '定义：政府法令限制国际结算与外汇买卖'],
+        examTip: '19年简答考得极细：必须背准“数量性、成本性、混合性”三类及各自限入机理。'
+      },
+      {
+        id: 'p07', lv: 'S', exam: '14论述 · 21真题',
+        name: '技术性贸易壁垒与绿色贸易壁垒',
+        sub: 'TBT / SPS / 绿色壁垒 / 碳关税',
+        logic: '以安全、健康、环保为合法外衣的新型隐蔽非关税壁垒',
+        plain: '明着禁运违反 WTO，就设极严的质检标准、环保包装或碳排放税，表面环保健康，实则把发展中国家低价货拦在门外。',
+        kwPlain: [
+          ['TBT vs SPS 协定', 'TBT 管工业品技术标准与检测认证（如电器安全、插座规格）；SPS 专门管食品安全与动植物检疫（如农药残留、疫病）。'],
+          ['绿色壁垒的两重性', '面上占着“保护地球与人类健康”的道德高地（合法外衣），背地里把检测门槛设到发展中国家达不到（实质贸易保护）。'],
+          ['碳关税（如欧盟 CBAM）', '对进口钢铁、水泥等高耗能产品按生产过程的碳排放量额外收关税，逼出口企业花巨资减碳或涨价失去竞争力。']
+        ],
+        chains: [
+          ['环保意识增强 + 传统壁垒受限 + 绿色政治力量兴起', '制定严苛技术法规/环保标准/碳关税', '两重性：形式顺应环保、实质构筑高门槛新型保护']
+        ],
+        keywords: ['技术壁垒：技术法规、标准与合格评定（WTO TBT/SPS协定）', '绿色壁垒表现：绿色关税（碳关税/CBAM）、绿色技术标准、绿色标志、绿色包装与检疫'],
+        examTip: '14年论述考绿色壁垒成因与表现形式，21年再考；可结合欧盟碳边境调节机制（CBAM）举例。'
+      },
+      {
+        id: 'p08', lv: 'S', exam: '16简答 · 22简答',
+        name: '原产地规则',
+        sub: '货物的“经济国籍”判定准则',
+        logic: '防止非成员国绕道转口蹭优惠关税，并用于贸易统计与救济',
+        plain: '给商品查“身份证/国籍”：纯本土造叫完全原产，含进口零件要看在当地有没有发生“实质性改变”。',
+        kwPlain: [
+          ['完全原产 vs 实质性改变', '从种地/挖矿到加工全在一国干完叫完全原产；用外国零件组装的，必须经过深度加工（税号改变或本土增值达标）才算“实质性改变”，简单贴个牌不算！'],
+          ['直接运输规则', '货必须从原产国直接运到进口国（中途经第三国不能拆箱再加工），防止路上掉包蹭免税。'],
+          ['优惠 vs 非优惠原产地', '优惠原产地决定能不能享受自贸区免税；非优惠原产地用于日常海关统计、贴“Made in...”标签和反倾销调查。']
+        ],
+        chains: [
+          ['区域优惠协定存在内外关税差', '依据原产地标准（完全原产/实质性改变）+ 直接运输 + 证书判定“经济国籍”', '防止非成员国绕道转口蹭免税，并服务贸易统计与救济']
+        ],
+        keywords: ['分类①：优惠 vs 非优惠原产地规则', '分类②：进口 vs 出口原产地规则', '分类③：单一国家 vs 区域性原产地规则'],
+        examTip: '16年、22年两次简答原题！三大核心内容 + 多维度分类直接成段。'
+      },
+      {
+        id: 'p09', lv: 'S', exam: '17名解 · 18论述 · 25名解',
+        name: '贸易救济措施（两反一保）',
+        sub: '反倾销 / 反补贴 / 保障措施',
+        logic: 'WTO 框架下维护公平竞争与救济国内受损产业的合法防卫工具',
+        plain: '外国货恶意低价甩卖（倾销）、靠外国政府发钱补贴卖低价（补贴）、或进口突然暴增冲垮本国工厂，政府可依法加税自卫。',
+        kwPlain: [
+          ['反倾销（针对企业）', '外国企业以低于本国正常售价甚至亏本价恶意甩卖抢市场，进口国可加征“反倾销税”把差价补平。'],
+          ['反补贴（针对外国政府）', '外国政府给自家出口商发钱/减税帮它压价，进口国可加征“反补贴税”抵消补贴额。'],
+          ['保障措施（针对公平进口激增）', '外国没作弊，但货突然蜂拥进来把本国行业冲垮了，进口国可临时限量或加税缓口气（标准更严：需“严重损害”）。'],
+          ['认定三要件', '必须同时证明：①确实存在倾销/补贴；②本国同类产业受了实质损害；③损害就是它造成的（因果关系）。']
+        ],
+        chains: [
+          ['低于正常价值（或存在补贴）+ 实质损害 + 因果关系', '依法加征反倾销税 / 反补贴税'],
+          ['公平贸易下进口激增 + 严重损害', '实施临时保障措施']
+        ],
+        keywords: ['贸易救济三件套：反倾销、反补贴、保障措施', '企业应对反倾销：规范内控与财务合规 + 积极应诉举证 + 市场多元化与产品升级'],
+        examTip: '25年刚考名解「贸易救济」，17年考「反补贴税」，18年论述考「中国企业如何应对反倾销」。'
+      },
+      {
+        id: 'p10', lv: 'S', exam: '18名解 · 24简答',
+        name: '出口鼓励政策与自由贸易区',
+        sub: '出口信贷 / 出口补贴 / 自贸试验区',
+        logic: '从金融、财税与制度开放端扶持本国商品与服务出口',
+        plain: '卖大型设备买家没现金，银行提供低息贷款（出口信贷）；在国内划块免税与制度创新高地方便转口、引资与开放（自贸区）。',
+        kwPlain: [
+          ['卖方信贷 vs 买方信贷', '卖大飞机买家没现金：本国银行把钱借给本国出口商让他敢赊账叫“卖方信贷”；直接把钱借给外国买家让他立刻付清货款叫“买方信贷”。'],
+          ['直接补贴 vs 间接补贴', '直接补贴是政府直接发出口奖金（WTO 严管）；间接补贴是退还国内增值税（出口退税）或给低息贷款。'],
+          ['境内关外（自由贸易区）', '物理上在国内，但海关把它划在征税围栏外——货进来储存、组装再转口出去统统免交关税！']
+        ],
+        chains: [
+          ['出口信贷（卖方/买方低息贷）+ 出口退税/补贴', '降低出口融资与价格成本', '增强国际竞争力、扩大出口'],
+          ['设立“境内关外”自由贸易区', '免税便利与制度创新', '扩大出口转口 + 吸引外资技术 + 扩大高端就业']
+        ],
+        keywords: ['卖方信贷（贷给本国出口商）vs 买方信贷（贷给外国进口商/银行）', '出口补贴：直接现金补贴 / 间接退税减税'],
+        examTip: '18年名解考「出口信贷」与「自由贸易区」，24年简答考「中国设立自贸区的意义」。'
+      }
+    ]
+  },
+  {
+    id: 'c3',
+    title: '第三章 货物贸易、服务贸易与数字贸易',
+    whyPlain: '交易标的演进：有形货物贸易 → 无形服务贸易与外包 → 数字贸易与跨境电商',
+    sections: [
+      {
+        id: 'u01', lv: 'B', exam: '基础概念',
+        name: '加工贸易与转口贸易',
+        sub: '货物贸易的主要创新与间接方式',
+        logic: '全球化分工下货物跨境组装与中转流通的典型形态',
+        plain: '加工贸易是进口零件加工后再出口赚附加值；转口贸易是货物经第三国中间商倒手完成交易。',
+        kwPlain: [
+          ['来料加工 vs 进料加工', '来料加工是外商免费寄布料，我们只帮缝衣服赚纯手工费（不担卖不掉的风险）；进料加工是自己花钱买布、做好自己卖出国，盈亏自负但赚得更多。'],
+          ['转口贸易（中转贸易）', '甲乙两国不直接签合同，货经香港、新加坡等第三地中间商买进再倒手卖出。']
+        ],
+        chains: [
+          ['进口原材料或零部件', '利用本国要素加工装配', '成品再出口赚取外汇附加值（两头在外）']
+        ],
+        keywords: ['加工贸易方式：进料加工 / 来料加工 / 装配业务 / 协作生产', '转口贸易：经由第三国中间商转手的间接贸易'],
+        examTip: '掌握基本概念与方式分类即可，常作为产业升级对比背景。'
+      },
+      {
+        id: 'u02', lv: 'S', exam: '15/21/23简答 · 17论述',
+        name: '国际服务贸易（GATS 四种模式与特点）',
+        sub: '《服务贸易总协定》核心框架',
+        logic: '无形服务无法常规通关，按服务提供者与消费者的空间移动界定四模式',
+        plain: '服务没法装集装箱，跨国卖有 4 招：网线传（跨境交付）、顾客出国买（境外消费）、去外国开分店（商业存在，最主要）、员工出国干（自然人流动）。',
+        kwPlain: [
+          ['① 跨境交付', '人都不出国，靠网线/邮寄交付服务（如中国程序员远程给美国客户写软件、跨国远程诊疗）。'],
+          ['② 境外消费', '消费者自己出国去享受服务（如出国旅游、出国留学、出国看病）。'],
+          ['③ 商业存在（最主要）', '服务企业直接去外国开分公司/门店提供服务（如外资银行、星巴克在华开店，常与 FDI 重叠）。'],
+          ['④ 自然人流动', '服务提供方的个人临时出国干活（如外国律师、教授、工程顾问飞来中国驻场服务）。']
+        ],
+        chains: [
+          ['服务具无形性、产销同步与不可储存性', '无法常规海关通关，壁垒隐蔽于国内法规', 'GATS 按跨境移动界定四种提供方式']
+        ],
+        keywords: ['四种方式：跨境交付 / 境外消费 / 商业存在（最主要）/ 自然人流动', '依赖高素质人力资源', 'GATS 三大部分：框架协定条款 + 部门协议 + 市场准入承诺单'],
+        examTip: '15/21年简答考四种方式，23年简答考特点，17年论述考 GATS 主要内容！'
+      },
+      {
+        id: 'u03', lv: 'A', exam: '16论述',
+        name: '国际服务外包与技术贸易',
+        sub: 'ITO / BPO / 技术许可',
+        logic: '企业剥离非核心业务流程交由境外专业机构完成以优化价值链',
+        plain: '大公司把基础 IT 开发、客服打包外包给海外专业团队，自己省成本、专注核心研发。',
+        kwPlain: [
+          ['ITO / BPO', 'ITO 是把软件开发、系统维护等 IT 活外包出去；BPO 是把财务、客服、人事等日常业务流程外包出去。'],
+          ['剥离非核心、重组价值链', '把费人又利润薄的琐碎活交便宜又专业的外包商，自己把钱和精力全砸在核心研发和品牌上。']
+        ],
+        chains: [
+          ['依托现代信息网络技术', '剥离非核心 IT 与业务流程（ITO/BPO）交境外专业商', '重组价值链、降低成本、聚焦核心竞争力']
+        ],
+        keywords: ['发展趋势：数字化与智能化转型', '向高附加值研发环节升级', '承接地多元化'],
+        examTip: '16年论述考“国际服务外包发展趋势”，重点答数字化、高附加值与合规安全。'
+      },
+      {
+        id: 'u04', lv: 'S', exam: '24论述压轴',
+        name: '数字贸易与跨境电商',
+        sub: '数字订购贸易 / 数字交付贸易',
+        logic: '数字技术重塑国际贸易形态，成为外贸高质量发展新引擎',
+        plain: '实物走跨境电商平台下单（数字订购），软件、云服务、数据直接上云跨国卖（数字交付）。',
+        kwPlain: [
+          ['数字订购贸易', '线上平台下单、线下物流寄实物（如 Temu、SHEIN、速卖通等跨境电商）。'],
+          ['数字交付贸易', '下单和交付全在网线/云端完成，没有实体包裹（如跨境云服务、AI 模型 API、网游、数字影视）。'],
+          ['数据跨境与规则壁垒', '各国对数据能不能出境、隐私怎么保护规矩打架，这是数字贸易最大的新型卡脖子点。']
+        ],
+        chains: [
+          ['数字技术与跨境电商普及', '衍生数字订购 + 数字交付双形态', '拉动外贸增长 + 带动传统产业数字化转型 + 畅通国内国际双循环']
+        ],
+        keywords: ['对策①：健全数字贸易规则与顶层制度', '对策②：加强网络安全与数据治理', '对策③：依托示范区政策先行先试', '对策④：突破核心技术促高质量发展'],
+        examTip: '24年论述第1题原题（为何大力发展数字贸易 + 对策建议），直接套背“3动因 + 4建议”骨架。'
+      }
+    ]
+  },
+  {
+    id: 'c4',
+    title: '第四章 区域经济一体化与多边贸易体制',
+    whyPlain: '国际经贸治理双轨制：区域经济一体化（拉小群）＋ WTO 多边贸易体制（世界大群）',
+    sections: [
+      {
+        id: 'r01', lv: 'S', exam: '15名解 · 18论述',
+        name: '区域经济一体化及其六级形态',
+        sub: '由低到高递进演进 + 贸易影响',
+        logic: '区域成员通过协定逐步让渡关税、要素流动乃至宏观政策主权',
+        plain: '好比团购升级：先互打折→群内免税→对外统一关税→人钱自由流动→统一货币政策→彻底合体。',
+        kwPlain: [
+          ['自贸区 vs 关税同盟', '关键差“对外统一关税”！自贸区里群友免税但对外各自收各自的税（如美墨加、RCEP）；关税同盟对外也统一收一样税率（群外统一步调）。'],
+          ['共同市场', '在关税同盟基础上，不仅商品免税跑，人（劳动力）和钱（资本）也能在群里自由流动打工投资！'],
+          ['经济同盟', '在共同市场基础上，大家连财政政策、货币政策甚至货币都统一了（典型如欧盟/欧元区）。'],
+          ['排他性（消极影响）', '群内免税爽了，但对群外国家照收高墙关税，容易造成世界贸易碎片化。']
+        ],
+        chains: [
+          ['优惠贸易安排', '自由贸易区（内部免税、无共同对外关税）', '关税同盟（+共同对外关税）', '共同市场（+要素自由流动）', '经济同盟（+财政货币协调）', '完全经济一体化']
+        ],
+        keywords: ['积极影响：促进域内贸易增长、实现规模经济、吸引区域投资', '消极影响：排他性阻碍区外贸易、可能加剧区域间不平衡'],
+        examTip: '15年名解、18年论述原题！六级阶梯逐级递增的特征必须精准区分。'
+      },
+      {
+        id: 'r02', lv: 'S', exam: '15论述 · 18名解 · 23名解',
+        name: '关税同盟的贸易创造与贸易转移效应',
+        sub: '维纳（Viner）关税同盟静态福利理论',
+        logic: '检验加入关税同盟究竟是提升资源配置效率还是扭曲贸易流向',
+        plain: '入盟免税后：用便宜盟友货取代自家贵货是「贸易创造」（赚了）；因对外高关税被迫弃买区外最便宜货改买较贵盟友货是「贸易转移」（亏了）。',
+        kwPlain: [
+          ['贸易创造（生产效应 + 消费效应）', '入盟前买自己笨厂造的 100 元贵货；入盟免税后改买盟友 70 元便宜货，省了成本（生产效应）还多买了几件（消费效应），福利大增！'],
+          ['贸易转移（效率倒退）', '入盟前买区外最牛国家 60 元超便宜货；入盟后对区外收高税涨到 90 元，被迫改买盟友 70 元的次优货，资源配置变差了！'],
+          ['净福利判定', '拉群到底划不划算？看“创造赚的”能不能压过“转移亏的”。']
+        ],
+        chains: [
+          ['取消内部关税', '盟友低成本进口取代本国高成本生产', '贸易创造效应（生产效应 + 消费效应，福利增加）'],
+          ['对外统一高关税', '盟友高成本进口取代区外低成本国进口', '贸易转移效应（资源配置扭曲，福利受损）']
+        ],
+        keywords: ['净福利判定：贸易创造效应 > 贸易转移效应 ⇒ 净福利增加'],
+        examTip: '极高频！15年论述（含图示分析）、18年名解（创造）、23年名解（转移）。'
+      },
+      {
+        id: 'r03', lv: 'S', exam: '25论述 · 25名解',
+        name: 'RCEP 经济效应与投资便利化',
+        sub: '亚太区域合作新实践',
+        logic: '全球最大自贸协定通过关税减让、原产地累积与投资便利化整合区域价值链',
+        plain: '东盟10国+中日韩澳新抱团降税、搞原产地累积（多国合造也享免税），同时简化外资审批手续（投资便利化）。',
+        kwPlain: [
+          ['原产地累积规则（RCEP 最大亮点）', '以前一件货必须在单国本土增值 40% 才免税；RCEP 允许把东盟+中日韩多国零件加在一起算 40%，极大促进跨国分工建厂！'],
+          ['投资便利化', '把外资进来建厂跑审批的繁琐流程、隐形门槛全砍掉，审批更透明快捷，降低企业落地成本。'],
+          ['区域价值链整合', '日本出精密核心件、中国做高效率中游制造、东盟做末端组装，15 国拧成一条超级高效产业链。']
+        ],
+        chains: [
+          ['关税削减 + 原产地累积规则 + 投资便利化', '降低区域跨境交易与外资落地成本', '深化亚太区域价值链整合，稳外贸并促制造业互补升级']
+        ],
+        keywords: ['对中国影响：宏观（对冲保护主义）+ 行业（制造业互补、农业与数字拓市场、部分行业竞争加剧）', '投资便利化：优化政策、简化行政程序、提升法律透明度与服务质量'],
+        examTip: '25年论述第1题（RCEP经济效应及对中国国家与行业层面影响）+ 25年名解第2题（投资便利化）。'
+      },
+      {
+        id: 'r04', lv: 'S', exam: '16论述 · 24名解',
+        name: '世界贸易组织（WTO）基本原则',
+        sub: '非歧视原则（最惠国 / 国民待遇）等',
+        logic: '多边贸易体制的核心行为准则，旨在减少歧视与市场扭曲',
+        plain: '核心是“不双标”：最惠国是对所有外国一视同仁（外对外平等），国民待遇是进口货进来后待遇不差于国产货（外对内平等）。',
+        kwPlain: [
+          ['最惠国待遇（外对外平等）', '只要你给任何第三国降关税，必须立刻、无条件自动给所有 WTO 群友同样降税，不准偏心搞亲疏！'],
+          ['国民待遇（外对内平等）', '外国货在海关交完关税进了国门后，在国内卖收的增值税、上架待遇不能比本国国产货差。'],
+          ['透明度原则', '所有贸易政策法规必须提前公开并通知 WTO，不准搞暗箱操作和“内部文件”偷卡外企。']
+        ],
+        chains: [
+          ['非歧视原则（最惠国 + 国民待遇）+ 透明度 + 市场准入 + 公平竞争', '减少政策歧视与市场扭曲', '推动多边贸易自由化']
+        ],
+        keywords: ['最惠国待遇：外对外平等（给予第三国优惠无条件自动给予他方）', '国民待遇：外对内平等（进口品待遇不低于本国同类）', '互惠原则', '公平竞争：禁止倾销与非法补贴'],
+        examTip: '16年论述考 WTO 基本原则，24年名解第1题考「最惠国待遇」。'
+      }
+    ]
+  },
+  {
+    id: 'c5',
+    title: '第五章 国际分工与核心贸易指标',
+    whyPlain: '底层格局与统计度量衡：看懂全球分工形态 + 算清外贸规模、比价与收支差额',
+    sections: [
+      {
+        id: 'm01', lv: 'A', exam: '17论述',
+        name: '当代国际分工发展的新特点',
+        sub: '产业间 → 产业内 → 产品内分工',
+        logic: '科技革命与跨国公司推动分工从“国别整品”细化至“全球工序价值链”',
+        plain: '从以前“穷国卖原料、富国造机器”变成发达国互造整车，再到如今一颗手机芯片跨多国协作的“产品内工序分工”。',
+        kwPlain: [
+          ['垂直型 vs 水平型分工', '垂直型是“强国造高精尖、穷国挖矿种地”（上下级分工）；水平型是发达国之间互相分工造不同档次/款式的工业品（平级分工）。'],
+          ['产品内分工（工序分工）', '不再是一国造整部手机，而是把同一部手机拆成芯片设计、晶圆制造、屏幕、组装等工序撒到全球各国一起造。'],
+          ['公司内贸易', '很多跨国贸易根本不是两家陌生公司买卖，而是苹果美国总部把零件发给自家海外工厂的“左手倒右手”。']
+        ],
+        chains: [
+          ['科技革命 + 跨国公司全球布局', '垂直型转向水平型，从产业间深化到产业内与产品内（工序）分工', '公司内贸易与服务/数字分工主导全球格局']
+        ],
+        keywords: ['科技革命是决定性因素', '跨国公司内部贸易成为核心载体', '服务业与数字领域分工加速'],
+        examTip: '17年论述原题！按“格局演变 + 深化维度 + 主导主体 + 领域拓展 + 动力”五点作答。'
+      },
+      {
+        id: 'm02', lv: 'S', exam: '16名解 · 23名解',
+        name: '对外贸易依存度',
+        sub: '对外贸易系数',
+        logic: '衡量一国国民经济对外开放程度与国际市场依赖度的核心指标',
+        plain: '把一年进出口总额除以 GDP，数值越高说明这个国家越靠外贸吃饭、对外开放度越高。',
+        kwPlain: [
+          ['对外贸易系数', '对外贸易依存度的另一个常用名字，考题出现两个叫法指同一件事。'],
+          ['出口依存度 vs 进口依存度', '出口额/GDP 衡量赚外国人钱的依赖度；进口额/GDP 衡量买外国货的依赖度，两者相加即总依存度。']
+        ],
+        chains: [
+          ['对外贸易总额 ÷ GDP（出口依存度 + 进口依存度）', '比值越高', '国民经济对国际市场依赖度与对外开放度越高']
+        ],
+        keywords: ['又称对外贸易系数', '衡量对外开放度的核心统计指标'],
+        examTip: '16年、23年两次考名解！3 句模板：定义 + 公式/构成 + 衡量意义。'
+      },
+      {
+        id: 'm03', lv: 'S', exam: '17名解',
+        name: '贸易条件（TOT）',
+        sub: '交换比价 / 贸易比价',
+        logic: '衡量一国出口商品相对于进口商品的盈利能力与交换收益变化',
+        plain: '卖出去 1 单位自家货能换回多少单位外国货：换得变多叫贸易条件改善，变少叫恶化。',
+        kwPlain: [
+          ['出口价格指数 / 进口价格指数', '把出口卖价涨跌幅除以进口买价涨跌幅：如果咱们卖出去的货涨价快、买进来的货涨价慢，比值 > 100，说明做外贸更划算！'],
+          ['贸易条件改善 vs 恶化', '改善 = 卖 1 吨货能换回比去年更多的外国货；恶化 = 同样卖 1 吨货换回的外国货缩水了。']
+        ],
+        chains: [
+          ['净贸易条件 = (出口价格指数 ÷ 进口价格指数) × 100', '比值上升', '单位出口换回更多进口（贸易条件改善）'],
+          ['净贸易条件比值下降', '单位出口换回进口减少（贸易条件恶化）']
+        ],
+        keywords: ['又称交换比价 / 贸易比价', '衡量出口相对进口的盈利能力'],
+        examTip: '17年名解原题！公式与“改善/恶化”的判定方向为关键采分点。'
+      },
+      {
+        id: 'm04', lv: 'A', exam: '17简答',
+        name: '贸易差额与贸易值 / 贸易量',
+        sub: '顺差 vs 逆差辩证评价 · 统计口径',
+        logic: '衡量进出口净差与剔除价格干扰的真实贸易规模',
+        plain: '顺差赚外汇拉就业但太大易引贸易战和本币升值；逆差耗外汇但也能引进紧缺设备技术，要追求动态平衡。贸易值看现价金额，贸易量剔除涨价看真实数量。',
+        kwPlain: [
+          ['顺差为什么也有坏处？', '长期顺差太大：一是惹毛逆差国搞贸易战；二是海量美元涌入换人民币，逼人民币升值反而伤出口，还易推高国内通胀。'],
+          ['逆差为什么也有好处？', '发展中国家进口急需的高端机器、芯片和技术，虽短期账面逆差，但能帮本国产业升级！'],
+          ['贸易值 vs 贸易量', '今年和去年同样卖 100 辆车，但今年车价涨了一倍：按金额算的“贸易值”翻倍了，剔除涨价后的“贸易量”其实根本没涨！']
+        ],
+        chains: [
+          ['顺差（出口 > 进口）', '增外汇与就业，但过大易引贸易摩擦、本币升值与通胀压力'],
+          ['逆差（进口 > 出口）', '耗外汇与贬值压力，但可满足内需并引进先进资本品与技术']
+        ],
+        keywords: ['政策取向：辩证看待，追求长期动态基本平衡', '贸易值（现价金额）vs 贸易量（以不变价剔除价格波动，反映真实规模）'],
+        examTip: '17年简答原题「如何正确看待贸易差额」，切忌片面评价，必须顺逆差利弊全写。'
+      }
+    ]
+  }
+];
+
+const BOOK2_CHAPTERS = [
+  {
+    "id": "i_c1",
+    "title": "第一章 国际直接投资与跨国公司理论",
+    "whyPlain": "演进主线：从界定国际直接投资出发，依次解释企业凭什么走出去、为什么自己经营、为什么选择国外生产，进而考察产业转移与国家投资能力的动态演进。",
+    "sections": [
+      {
+        "id": "i01",
+        "lv": "S",
+        "exam": "17名解 · 23名解",
+        "name": "国际直接投资（FDI）",
+        "sub": "基本概念 / 控制权与经营管理权",
+        "logic": "首先明确跨国投资的核心特征、投资方向与统计口径，为后续各种直接投资理论建立概念基础。",
+        "plain": "你拿钱到国外开厂，或者买下当地一家企业并参与经营决策，就属于国际直接投资。投资者既关心能赚多少钱，也关心企业今后怎么经营。",
+        "chains": [
+          [
+            "资本及经营资源跨境投入",
+            "建立持久经济联系",
+            "取得控制权或重大经营影响力",
+            "参与企业经营管理"
+          ],
+          [
+            "境外企业实现利润",
+            "利润留存并用于追加投资",
+            "利润再投资",
+            "扩大境外经营规模"
+          ]
+        ],
+        "keywords": [
+          "定义：一国投资者对另一国企业进行投资，建立持久利益关系并取得控制权或重大经营影响力",
+          "核心特征：投资者参与经营管理，资本与技术、管理经验等生产要素可以共同转移",
+          "流量：一定时期内发生的直接投资净额",
+          "存量：某一时点形成的直接投资累计头寸，受投资流量、汇率和资产估值等因素影响",
+          "流出投资（OFDI）：本国投资者向境外进行的直接投资",
+          "流入投资（IFDI）：境外投资者向本国进行的直接投资",
+          "主要形式：新设企业、并购取得控股权、利润再投资",
+          "国际统计通常以持有境外企业至少10%的表决权作为直接投资关系的识别标准"
+        ],
+        "kwPlain": [
+          [
+            "经营管理权",
+            "你可以参与决定工厂生产什么、聘请谁管理以及赚到的钱如何使用。"
+          ],
+          [
+            "投资流量",
+            "像统计今年往储蓄罐里净放进了多少钱，强调这一段时间发生的变化。"
+          ],
+          [
+            "投资存量",
+            "像查看年底储蓄罐里总共有多少钱，强调某个时点的余额。"
+          ],
+          [
+            "利润再投资",
+            "国外工厂赚了钱，老板把属于自己的利润继续留在当地添设备、扩厂房。"
+          ]
+        ],
+        "examTip": "名词解释按“跨境投资主体＋持久利益关系＋控制权或重大经营影响力＋经营管理参与”作答。补充新设、并购和利润再投资三种形式，注意区分流量与存量以及OFDI与IFDI的观察方向。"
+      },
+      {
+        "id": "i02",
+        "lv": "S",
+        "exam": "16名解 · 17论述",
+        "name": "垄断优势理论",
+        "sub": "海默（1960年） / 结构性市场不完全",
+        "logic": "从企业特有竞争优势出发，解释外国企业如何克服在东道国经营所面临的额外劣势。",
+        "plain": "外地人在陌生地方开店，通常没有当地人熟悉市场，还要花钱了解当地规则。如果他掌握别人没有的配方、品牌或先进技术，就有机会把这些额外成本赚回来。",
+        "chains": [
+          [
+            "结构性市场不完全",
+            "企业拥有垄断优势",
+            "抵消外来经营劣势",
+            "获得超额收益",
+            "开展国际直接投资"
+          ],
+          [
+            "产品差异与进入壁垒",
+            "竞争优势难以复制",
+            "企业维持市场势力",
+            "向海外扩张"
+          ]
+        ],
+        "keywords": [
+          "提出者：海默于1960年提出，后经金德尔伯格等人发展",
+          "理论前提：产品市场、生产要素市场等存在结构性不完全竞争",
+          "技术优势：专利技术、专有知识和研发能力",
+          "产品优势：品牌、商标、产品差异化与营销网络",
+          "规模与组织优势：规模经济、融资能力和先进管理经验",
+          "理论贡献：区分直接投资与间接投资，突出控制权和企业特有优势",
+          "理论局限：偏重静态分析，对优势形成与动态演进解释不足",
+          "适用范围局限：主要依据美国大型企业的投资经验，难以充分解释中小企业及发展中国家的对外投资"
+        ],
+        "kwPlain": [
+          [
+            "结构性市场不完全",
+            "有的企业掌握独家技术和销售渠道，新企业想进入这个行业需要付出很大代价。"
+          ],
+          [
+            "垄断优势",
+            "一家店拥有别人短时间内学不会的独家配方，顾客愿意专门去买它的产品。"
+          ],
+          [
+            "外来经营劣势",
+            "到国外开店要重新了解语言、法律、消费习惯和供应商，这些都会增加成本。"
+          ],
+          [
+            "超额收益",
+            "凭借独特本领，企业在扣掉正常经营成本和正常回报后还能多赚一笔钱。"
+          ]
+        ],
+        "examTip": "名解写清海默、结构性市场不完全、垄断优势和外来劣势四个核心词。论述按“理论前提—优势来源—投资机制—理论贡献—理论局限”展开，突出直接投资与间接投资的区别。"
+      },
+      {
+        "id": "i03",
+        "lv": "S",
+        "exam": "拓展重点",
+        "name": "内部化理论",
+        "sub": "巴克利与卡森 / 企业内部市场替代外部市场",
+        "logic": "在解释企业具备竞争优势之后，进一步说明企业为何选择自行组织跨国经营并保留对知识交易的控制。",
+        "plain": "你有一份独家配方，卖给别人既不好定价，又担心对方学会后偷偷转卖。于是你自己到国外开分店，让配方只在自己的门店之间使用。",
+        "chains": [
+          [
+            "中间产品外部市场不完全",
+            "信息不对称与交易成本上升",
+            "企业建立内部市场",
+            "实现外部交易内部化"
+          ],
+          [
+            "知识技术难以定价且容易泄露",
+            "内部化收益超过内部组织成本",
+            "内部市场跨越国界",
+            "形成国际直接投资"
+          ]
+        ],
+        "keywords": [
+          "提出者：巴克利与卡森于1976年系统提出",
+          "核心前提：中间产品市场尤其是知识、技术等无形产品市场存在不完全性",
+          "外部交易障碍：信息不对称、搜寻与谈判成本、合同执行困难和技术泄密风险",
+          "内部化方式：通过共同所有权和统一管理，将外部市场交易转化为企业内部调拨与协调",
+          "内部化条件：节约的外部交易成本及相关收益超过新增内部组织管理成本",
+          "跨国公司形成：内部化过程跨越国界，企业通过FDI建立跨国经营体系",
+          "理论贡献：从交易成本与企业边界角度解释跨国公司的形成及扩张"
+        ],
+        "kwPlain": [
+          [
+            "中间产品",
+            "生产最终商品之前还要用到的零部件、设计图纸、技术和生产经验都可以属于中间产品。"
+          ],
+          [
+            "交易成本",
+            "为了做成一笔生意而花费的找人、谈价、签合同和监督履约的成本。"
+          ],
+          [
+            "信息不对称",
+            "卖配方的人知道配方有多好，买家在真正看到配方之前却很难判断它值多少钱。"
+          ],
+          [
+            "内部化",
+            "原本需要和外面的公司谈买卖，现在交给同一家企业下属的不同部门共同完成。"
+          ]
+        ],
+        "examTip": "高频理论题抓住“中间产品市场不完全—交易成本高—内部市场替代—跨国经营”这条主线。与垄断优势理论比较时，分别说明竞争优势来源与组织交易方式，并写出内部化的成本收益条件。"
+      },
+      {
+        "id": "i04",
+        "lv": "S",
+        "exam": "23论述 · 24名解",
+        "name": "国际生产折衷理论（OLI范式）",
+        "sub": "邓宁 / 所有权优势、区位优势与内部化优势",
+        "logic": "综合企业竞争优势、内部化选择和东道国区位条件，建立解释技术许可、出口与直接投资的统一决策框架。",
+        "plain": "一家企业准备做国外生意，先看自己有没有独门本领，再看自己经营是否更划算，最后看去国外生产有没有额外好处。三个问题的答案共同决定它采用哪种经营方式。",
+        "chains": [
+          [
+            "拥有所有权优势O",
+            "缺乏内部化优势I",
+            "技术许可"
+          ],
+          [
+            "具备所有权优势O与内部化优势I",
+            "比较国内外生产区位条件",
+            "缺乏国外区位优势时出口",
+            "具备国外区位优势时转向FDI"
+          ]
+        ],
+        "keywords": [
+          "提出者：邓宁，将垄断优势理论、内部化理论与区位理论加以综合",
+          "所有权优势（O）：企业拥有竞争对手难以获得或模仿的特有优势",
+          "资产性所有权优势：专利、技术、品牌、商标及管理知识等特有资产",
+          "交易性所有权优势：跨国组织协调能力、全球资源配置能力及内部网络优势",
+          "内部化优势（I）：自行使用企业特有优势比通过外部市场转让更有利",
+          "区位优势（L）：东道国在市场、资源、成本、政策及基础设施等方面具有相对吸引力",
+          "决策组合一：仅有O，选择技术许可或其他契约式转让",
+          "决策组合二：具备O和I，缺乏国外L，选择国内生产并出口",
+          "决策组合三：同时具备O、I和L，选择国际直接投资"
+        ],
+        "kwPlain": [
+          [
+            "所有权优势（O）",
+            "你手里有别人没有的配方、品牌或管理本领，这些是你做生意的底气。"
+          ],
+          [
+            "内部化优势（I）",
+            "把配方留给自己的门店使用，比授权给别人经营更赚钱、更容易保护秘密。"
+          ],
+          [
+            "区位优势（L）",
+            "国外有更便宜的原料、更大的市场或更便利的交通，去当地生产比较划算。"
+          ],
+          [
+            "交易性所有权优势",
+            "同一集团的工厂、仓库和销售团队配合得好，能把世界各地的资源安排得更有效率。"
+          ]
+        ],
+        "examTip": "名解必须写出邓宁和O、L、I三类优势的完整含义。论述重点默写三种决策组合，即仅O对应技术许可、O＋I对应出口、O＋I＋L对应FDI，并进一步区分资产性与交易性所有权优势。"
+      },
+      {
+        "id": "i05",
+        "lv": "S",
+        "exam": "18简答",
+        "name": "小岛清边际产业扩张论",
+        "sub": "日本小岛清 / 比较优势与贸易创造型投资",
+        "logic": "将分析视角从单个企业的盈利决策扩展到国家比较优势、产业转移与国际贸易之间的关系。",
+        "plain": "一个国家的工资逐渐上涨，原来擅长的服装加工开始变得不划算，就可以把这些生产环节转移到劳动力丰富的国家。双方各自发挥长处，还能增加设备、原料和成品之间的贸易。",
+        "chains": [
+          [
+            "投资国某产业比较优势下降",
+            "形成边际产业",
+            "东道国具备潜在比较优势",
+            "依次开展对外直接投资"
+          ],
+          [
+            "资本技术与管理经验转移",
+            "东道国潜在比较优势转化为现实优势",
+            "国际专业化分工深化",
+            "创造新的国际贸易"
+          ]
+        ],
+        "keywords": [
+          "理论基础：两国、两种产品的2×2比较成本模型",
+          "投资起点：投资国已经处于或即将处于比较劣势的边际产业",
+          "承接条件：东道国在相关产业拥有尚未充分发挥的潜在比较优势",
+          "投资顺序：从比较劣势最明显的产业开始，随着比较优势变化依次转移",
+          "贸易创造型投资：通过资本和技术转移扩大两国间互补性贸易",
+          "雁行模式：不同发展阶段的经济体依次承接产业，实现梯次转移与结构升级",
+          "理论局限：难以解释发展中国家向发达国家的逆向投资",
+          "理论局限：对第三产业投资及部分技术寻求型投资解释力不足"
+        ],
+        "kwPlain": [
+          [
+            "比较优势",
+            "把有限的人力和资金用在相对更擅长、放弃其他机会较少的事情上。"
+          ],
+          [
+            "边际产业",
+            "过去很有竞争力，但随着工资上涨等变化正在逐渐失去相对优势的行业。"
+          ],
+          [
+            "潜在比较优势",
+            "当地具备合适的工人和资源，只差设备、技术或资金就能把产品做好。"
+          ],
+          [
+            "雁行模式",
+            "一些国家先发展某个产业，等产业成熟后再逐步转给后面追赶的国家。"
+          ]
+        ],
+        "examTip": "简答按“比较成本基础—边际产业标准—东道国潜在优势—依次投资—贸易创造效应”组织，结尾补充逆向投资与第三产业投资两项解释局限。"
+      },
+      {
+        "id": "i06",
+        "lv": "S",
+        "exam": "16简答 · 19论述",
+        "name": "发展中国家对外直接投资理论与特点",
+        "sub": "诱发要素组合理论 / 适用技术与本地化经营",
+        "logic": "进一步解释发展中国家企业如何凭借适用技术、经营灵活性及特定要素组合开展跨国投资。",
+        "plain": "一家企业即使没有最先进的设备，也可能凭借价格合适、维修方便、适合当地工人的机器，在国外做成生意。只要当地资源、市场和政策条件配合得好，小企业也能走出去。",
+        "chains": [
+          [
+            "劳动资本技术资源等直接诱发要素差异",
+            "政策制度等间接诱发要素作用",
+            "形成有利的跨国要素组合",
+            "诱发对外直接投资"
+          ],
+          [
+            "掌握小规模适用技术",
+            "结合东道国资源与消费需求",
+            "降低生产及市场适应成本",
+            "形成局部竞争优势"
+          ]
+        ],
+        "keywords": [
+          "诱发要素组合理论：不同国家生产要素及其组合条件的差异共同诱发国际直接投资",
+          "直接诱发要素：劳动、资本、技术、自然资源及企业经营管理能力等",
+          "间接诱发要素：政府政策、制度环境、基础设施及社会文化条件等",
+          "投资规模特点：传统上单个项目规模较小，经营方式较为灵活",
+          "技术特点：较多使用劳动密集型技术、小规模生产技术和适用技术",
+          "资源利用特点：重视利用东道国当地劳动力、原材料及其他生产资源",
+          "市场特点：接近当地市场，满足本地消费者的实际购买能力与需求",
+          "发展趋势：部分企业逐步转向品牌获取、技术寻求和战略资产导向型投资"
+        ],
+        "kwPlain": [
+          [
+            "直接诱发要素",
+            "做生意直接需要的人手、资金、技术和原料，在不同地方的价格和数量各不相同。"
+          ],
+          [
+            "间接诱发要素",
+            "当地办手续是否方便、政策是否稳定、交通是否便利，都会影响企业愿不愿意投资。"
+          ],
+          [
+            "适用技术",
+            "当地工人学得会、原料找得到、坏了修得起的技术，往往更适合当地生产。"
+          ],
+          [
+            "劳动密集型生产",
+            "生产一件商品需要较多人手，例如服装缝制和部分手工装配。"
+          ]
+        ],
+        "examTip": "简答可分投资规模、技术类型、当地资源利用和市场接近性四点。论述先解释诱发要素组合理论，分别列举直接与间接诱发要素，再联系发展中国家企业的投资特点及新趋势。"
+      },
+      {
+        "id": "i07",
+        "lv": "A",
+        "exam": "拓展重点",
+        "name": "投资发展周期理论（IDP）",
+        "sub": "邓宁 / 净对外投资头寸的五阶段演进",
+        "logic": "将OLI范式动态化，说明一国经济发展水平变化如何影响吸收外资与对外投资的相对规模。",
+        "plain": "一个经济体刚开始发展时，往往需要别人带着资金和技术进来。等本国企业逐渐积累实力，就会开始到国外投资，最后形成大规模双向投资。",
+        "chains": [
+          [
+            "人均GNP提高",
+            "产业结构与区位条件变化",
+            "本国企业所有权优势增强",
+            "OFDI与IFDI相对规模变化",
+            "净对外投资头寸演进"
+          ],
+          [
+            "主要吸收外资",
+            "本国企业积累跨国经营能力",
+            "对外投资加速增长",
+            "形成大规模双向投资"
+          ]
+        ],
+        "keywords": [
+          "提出者：邓宁，以经济发展水平与国际直接投资地位的关系为研究对象",
+          "净对外投资头寸（NOI）：对外直接投资存量减去吸收外国直接投资存量",
+          "第一阶段：经济发展水平低，流入与流出投资均很少，NOI接近零",
+          "第二阶段：IFDI快速增加，OFDI仍然较少，NOI为负且负值扩大",
+          "第三阶段：本国企业优势增强，OFDI增长加快，NOI负值逐渐缩小",
+          "第四阶段：OFDI存量超过IFDI存量，NOI转为正值并趋于扩大",
+          "第五阶段：双向投资规模均较大，NOI趋于在零附近或一定均衡水平上下波动",
+          "理论贡献：将OLI优势与经济发展阶段相结合，揭示国际投资地位的动态变化"
+        ],
+        "kwPlain": [
+          [
+            "人均GNP",
+            "把一个国家居民取得的国民生产总值按人口平均，借此观察整体经济发展水平。"
+          ],
+          [
+            "净对外投资头寸",
+            "把本国放在国外的直接投资减去外国放在本国的直接投资，看哪一边更多。"
+          ],
+          [
+            "双向投资均衡",
+            "发达经济体既大量吸引外资、又大规模对外投资，净对外投资头寸在零附近波动。"
+          ]
+        ],
+        "examTip": "重点记忆“人均GNP演进—NOI五阶段符号变化（接近0→负值扩大→负值缩小→转正→双向均衡）”，常用于补充评价OLI理论的动态发展。"
+      }
+    ]
+  },
+  {
+    "id": "i_c2",
+    "title": "第二章 对外直接投资的类型与战略决策",
+    "whyPlain": "企业为什么出海、怎样进入海外市场、去哪里投资、什么时候进入？本章围绕这四个问题，掌握投资动机、投资类型、进入模式与战略决策。",
+    "sections": [
+      {
+        "id": "i08",
+        "lv": "S",
+        "exam": "15论述",
+        "name": "跨国公司对外投资的动机",
+        "sub": "市场导向型、资源导向型、效率/成本导向型、战略资产导向型",
+        "logic": "①市场导向型，开拓海外市场、扩大市场份额、绕开贸易壁垒。②资源导向型，获取并稳定原材料、能源等资源供应。③效率/成本导向型，利用生产要素成本差异，优化全球生产布局，降低综合成本。④战略资产导向型，获取先进技术、品牌、人才和营销网络，增强长期竞争力。",
+        "plain": "企业出海主要有四个目的，卖更多产品、找到稳定原料、降低生产成本、获得自己缺少的核心能力。",
+        "chains": [
+          [
+            "市场需求扩大或资源短缺",
+            "对外直接投资",
+            "拓展市场或保障资源供应"
+          ],
+          [
+            "成本压力或竞争能力不足",
+            "全球配置生产要素或获取战略资产",
+            "提高效率与长期竞争力"
+          ]
+        ],
+        "keywords": [
+          "市场导向型",
+          "资源导向型",
+          "效率/成本导向型",
+          "战略资产导向型"
+        ],
+        "kwPlain": [
+          [
+            "市场导向型",
+            "直接到顾客所在地建厂经营，争取卖出更多产品。"
+          ],
+          [
+            "效率/成本导向型",
+            "把各道生产工序安排在综合成本更低的地方。"
+          ],
+          [
+            "战略资产导向型",
+            "通过投资获得自己短期内难以积累的技术、品牌或人才。"
+          ]
+        ],
+        "examTip": "论述题按四类动机分点展开，每类写清投资目的、实现方式和预期效果，注意区分获取自然资源与获取战略资产。"
+      },
+      {
+        "id": "i09",
+        "lv": "S",
+        "exam": "14简答 · 16名解 · 23简答 · 25简答",
+        "name": "水平型 FDI 与垂直型 FDI",
+        "sub": "水平型复制相同生产环节，垂直型跨国配置不同生产环节",
+        "logic": "①水平型 FDI 以市场寻求为主，在海外复制与母国相同或相似的生产经营环节，通过企业内部转移技术、品牌等无形资产，实现当地生产和销售，绕开贸易壁垒、降低运输费用。②垂直型 FDI 以成本和效率寻求为主，将全球价值链切分为不同生产环节，根据各地要素禀赋和成本差异进行跨国配置。",
+        "plain": "水平型是在海外再开一家做同样产品的工厂，方便当地销售。垂直型是把研发、零部件生产、组装等环节分开，分别放在最合适的地方。",
+        "chains": [
+          [
+            "市场寻求",
+            "内部转移无形资产",
+            "海外复制相同生产环节",
+            "绕开壁垒并降低运费"
+          ],
+          [
+            "成本与效率寻求",
+            "切分全球价值链",
+            "跨国配置不同生产环节",
+            "降低综合生产成本"
+          ]
+        ],
+        "keywords": [
+          "水平型FDI",
+          "垂直型FDI",
+          "市场寻求",
+          "效率寻求",
+          "全球价值链"
+        ],
+        "kwPlain": [
+          [
+            "水平型FDI",
+            "在海外开设与原有工厂生产同类产品的工厂。"
+          ],
+          [
+            "垂直型FDI",
+            "把一件产品的不同生产步骤分散到各地完成。"
+          ],
+          [
+            "无形资产内部转移",
+            "母公司把自己的技术、品牌和管理经验交给海外子公司使用。"
+          ]
+        ],
+        "examTip": "名解写清投资动机与生产环节特征。简答对比投资目的、价值链布局和经济效果，牢记水平型求市场、垂直型求效率。"
+      },
+      {
+        "id": "i10",
+        "lv": "S",
+        "exam": "16论述",
+        "name": "绿地投资（新建投资）",
+        "sub": "从零兴建企业，形成新的生产能力",
+        "logic": "绿地投资是投资者在东道国兴建全新企业或生产设施，形成新增生产能力的直接投资方式。优点包括自主选择厂址和确定规模、独资时可完全控制经营、便于保护核心技术并减少技术外溢。缺点包括建设周期长、资金投入大、自行开拓市场难度高、面临较高政治风险。",
+        "plain": "自己找地、建厂、招人、开拓销路，企业可以按自己的计划建设，但花钱多、见效慢，经营风险也要自己承担。",
+        "chains": [
+          [
+            "自主选址与设计",
+            "兴建全新企业",
+            "形成新增产能",
+            "强化经营控制与技术保护"
+          ],
+          [
+            "从零建设与开拓市场",
+            "资金需求大且周期长",
+            "投资回收慢",
+            "政治风险敞口扩大"
+          ]
+        ],
+        "keywords": [
+          "新建投资",
+          "新增产能",
+          "自主控制",
+          "技术保护",
+          "政治风险"
+        ],
+        "kwPlain": [
+          [
+            "绿地投资",
+            "从一块空地开始，把一家新企业建起来。"
+          ],
+          [
+            "新增产能",
+            "新工厂建成后，市场上多了一份生产能力。"
+          ],
+          [
+            "技术外溢",
+            "企业掌握的独有技术被其他企业学会或利用。"
+          ]
+        ],
+        "examTip": "论述题先定义并突出新增产能，再写自主选址与规模、经营控制、技术保护三项优势，以及建设投入、市场开拓、政治风险三项劣势。"
+      },
+      {
+        "id": "i11",
+        "lv": "S",
+        "exam": "14名解 · 15名解 · 18论述",
+        "name": "跨国并购（跨国兼并与收购）",
+        "sub": "取得现有企业控制权，快速进入海外市场",
+        "logic": "跨国并购是投资者通过跨国兼并，或购买他国现有企业全部或控股股权，取得其经营控制权的直接投资方式。优点包括快速进入市场、获得现成产能与销售渠道、获取品牌和技术、绕开部分贸易壁垒。缺点包括估值偏差与过高溢价风险、跨文化经营整合困难、面临东道国反垄断审查和国家安全审查。",
+        "plain": "直接买下一家已经在经营的企业，厂房、客户、品牌和技术都能较快获得，但可能买贵了、团队磨合不好，交易还可能无法通过审查。",
+        "chains": [
+          [
+            "购买全部或控股股权",
+            "取得经营控制权",
+            "利用现有产能与渠道",
+            "快速进入市场"
+          ],
+          [
+            "信息不对称与文化差异",
+            "估值溢价或整合困难",
+            "并购成本上升",
+            "预期收益难以实现"
+          ]
+        ],
+        "keywords": [
+          "跨国兼并",
+          "跨国收购",
+          "并购溢价",
+          "跨文化整合",
+          "投资审查"
+        ],
+        "kwPlain": [
+          [
+            "控股股权",
+            "持有足以实际控制企业重大经营决策的股份。"
+          ],
+          [
+            "并购溢价",
+            "为了买下目标企业，买方支付了高于其原有市场价值的价格。"
+          ],
+          [
+            "跨文化整合",
+            "让工作习惯和管理方式不同的两支团队顺利合作。"
+          ]
+        ],
+        "examTip": "名解突出跨国交易、现有企业和控制权。论述按进入速度、现成资源、贸易壁垒、估值风险、整合风险和监管审查展开，可与绿地投资对比。"
+      },
+      {
+        "id": "i12",
+        "lv": "S",
+        "exam": "14/18/24名解 · 14简答 · 15/17论述",
+        "name": "国际市场投资进入模式",
+        "sub": "国际独资企业、国际合资企业、国际合作企业",
+        "logic": "①国际独资企业，由外国投资者持有全部股权，独立经营、自负盈亏，控制力强、技术保护便利，但资金压力和风险集中。②国际合资企业，采用股权式合营，各方共同出资、共同经营，通常按股权比例分享收益和承担风险，可实现资源互补，但容易发生控制权、技术转让和利润分配冲突。③国际合作企业，采用契约式合营，各方通过合同约定合作条件、经营管理、收益分配和风险承担，安排灵活。",
+        "plain": "独资是自己出钱自己做主，合资是大家入股共同经营，合作是事先签好合同，约定各自出什么、干什么、怎么分钱。",
+        "chains": [
+          [
+            "独资持有全部股权",
+            "自主经营与完全控制",
+            "独享收益并独担风险"
+          ],
+          [
+            "多方参与投资",
+            "合资按股权组织或合作按契约安排",
+            "资源互补与风险分担",
+            "协调各方利益"
+          ]
+        ],
+        "keywords": [
+          "国际独资企业",
+          "国际合资企业",
+          "国际合作企业",
+          "股权式合营",
+          "契约式合营"
+        ],
+        "kwPlain": [
+          [
+            "国际独资企业",
+            "投资者自己拥有全部股份，经营结果由自己承担。"
+          ],
+          [
+            "国际合资企业",
+            "各方一起入股经营，通常依据股权比例分享利润。"
+          ],
+          [
+            "国际合作企业",
+            "各方按合同约定投入条件、管理方式和收益分配办法。"
+          ]
+        ],
+        "examTip": "名解抓住独资全部持股、合资股权式、合作契约式。简答和论述围绕出资方式、控制权、收益分配、风险承担比较，合资冲突重点写控制权、技术和分红。"
+      },
+      {
+        "id": "i13",
+        "lv": "A",
+        "exam": "战略决策框架",
+        "name": "对外直接投资的选址与时机决策",
+        "sub": "区位因素综合评价与先进入、后进入的权衡",
+        "logic": "选址决策考虑四类因素。①区位集聚效应，利用产业配套、专业人才和知识外溢。②市场规模，考察需求容量与增长潜力。③成本因素，比较劳动力、土地、运输和交易成本。④制度环境，评估政策稳定性、法律保障和投资限制。时机决策中，先行者可抢占市场、渠道和稀缺资源，但需承担市场培育成本与不确定性。后进入者可借鉴先行者经验、降低试错成本，但可能面临进入壁垒。",
+        "plain": "选地方要看产业配套好不好、顾客多不多、综合成本高不高、经营规则稳不稳。早进入能抢占机会，晚进入能少走弯路。",
+        "chains": [
+          [
+            "集聚效应与市场潜力",
+            "比较综合成本和制度风险",
+            "评估预期收益",
+            "确定投资区位"
+          ],
+          [
+            "抢占市场与资源的收益",
+            "权衡市场培育成本和不确定性",
+            "比较后发学习优势",
+            "确定进入时机"
+          ]
+        ],
+        "keywords": [
+          "区位集聚效应",
+          "制度环境",
+          "先行者优势",
+          "先行者劣势",
+          "后发优势"
+        ],
+        "kwPlain": [
+          [
+            "区位集聚效应",
+            "同行和配套企业聚在一起，找供应商、招人才都更方便。"
+          ],
+          [
+            "先行者优势",
+            "先进入市场的企业有机会提前占住客户、渠道和稀缺资源。"
+          ],
+          [
+            "后发优势",
+            "后来者可以参考前人的经验和教训，减少试错支出。"
+          ]
+        ],
+        "examTip": "选址按集聚、市场、成本、制度四方面分析。时机同时写先行者优势、先行者劣势与后发优势，结合企业实力和市场不确定性作出判断。"
+      }
+    ]
+  },
+  {
+    "id": "i_c3",
+    "title": "第三章 跨国公司特征、治理与内部机制",
+    "sections": [
+      {
+        "id": "i14",
+        "lv": "S",
+        "exam": "19/21/22/23/24简答",
+        "name": "跨国公司的经营特点与世界经济作用",
+        "sub": "五大经营特点与四大经济作用",
+        "logic": "跨国公司依托规模和垄断优势，通过集中统一决策实施全球战略，推动生产要素跨国流动。",
+        "plain": "总部统筹全球业务，把资金、技术和生产安排到合适的地方，既做集团内部买卖，也和外部企业交易。",
+        "chains": [
+          [
+            "规模庞大",
+            "垄断性优势",
+            "集中统一决策",
+            "实施全球战略",
+            "内外贸易并存"
+          ],
+          [
+            "跨国经营",
+            "促进资本流动与技术扩散",
+            "拓展全球市场",
+            "推动世界经济一体化"
+          ]
+        ],
+        "keywords": [
+          "全球战略",
+          "集中统一决策",
+          "内外贸易并存",
+          "垄断性优势"
+        ],
+        "kwPlain": [
+          [
+            "全球战略",
+            "把全球市场当成一个整体来安排生产和销售。"
+          ],
+          [
+            "集中统一决策",
+            "总部统一决定集团的重大经营事项。"
+          ],
+          [
+            "内外贸易并存",
+            "集团成员之间做买卖，也与集团外的企业交易。"
+          ]
+        ],
+        "examTip": "简答按五大特点和四大作用分组作答，特点别漏垄断性，作用落到世界经济一体化。"
+      },
+      {
+        "id": "i15",
+        "lv": "S",
+        "exam": "18名解 · 22简答 · 23名解 · 必考计算",
+        "calc": true,
+        "name": "跨国经营指数（TNI）",
+        "sub": "三个国外占比的算术平均值",
+        "logic": "跨国经营指数是国外资产、国外销售额和国外雇员数占各自总量比重的算术平均值，用于衡量企业的跨国经营程度。",
+        "plain": "分别看企业有多少资产、销售额和员工在国外，再把三个比例平均一下。",
+        "chains": [
+          [
+            "国外资产占比＋国外销售额占比＋国外雇员占比",
+            "等权平均",
+            "得出TNI"
+          ],
+          [
+            "其他条件相同",
+            "TNI越高",
+            "企业跨国经营程度越高"
+          ]
+        ],
+        "keywords": [
+          "国外资产占比",
+          "国外销售额占比",
+          "国外雇员占比",
+          "算术平均"
+        ],
+        "formula": "TNI = (国外资产/总资产 + 国外销售额/总销售额 + 国外雇员数/总雇员数) ÷ 3 × 100%\n母题：某公司总资产100亿元，其中国外资产60亿元。总销售额200亿元，其中国外销售额80亿元。雇员共10000人，其中国外雇员5000人。求TNI。\n解：TNI = (60/100 + 80/200 + 5000/10000) ÷ 3 × 100% = (0.6 + 0.4 + 0.5) ÷ 3 × 100% = 50%。",
+        "kwPlain": [
+          [
+            "国外资产占比",
+            "企业全部资产中有多大一部分在国外。"
+          ],
+          [
+            "国外销售额占比",
+            "企业全部销售额中有多少来自国外市场。"
+          ],
+          [
+            "国外雇员占比",
+            "企业全部员工中有多大比例在国外工作。"
+          ]
+        ],
+        "examTip": "先分别求三个占比，再相加除以3。分母用各自全球总量，注意统一单位，避免重复乘100%。"
+      },
+      {
+        "id": "i16",
+        "lv": "S",
+        "exam": "19名解 · 19简答 · 22名解",
+        "name": "跨国公司母公司与子公司的法律特征",
+        "sub": "法律独立、股权控制、经济统一",
+        "logic": "母公司与子公司均具有独立法人资格。母公司通过持股实施控制，原则上以其认缴出资额或认购股份为限承担责任，集团在经济上保持统一。",
+        "plain": "母子公司各有自己的法人身份和财产，母公司靠持股掌握决策权，子公司的债务通常由子公司自己承担。",
+        "chains": [
+          [
+            "母公司持股",
+            "获得控制权",
+            "统一经营战略",
+            "经济统一"
+          ],
+          [
+            "各自具有法人资格",
+            "独立承担民事责任",
+            "母公司作为股东承担有限责任"
+          ]
+        ],
+        "keywords": [
+          "独立法人",
+          "股权控制",
+          "有限责任",
+          "经济统一"
+        ],
+        "kwPlain": [
+          [
+            "独立法人",
+            "公司能以自己的名义签合同并承担法律责任。"
+          ],
+          [
+            "股权控制",
+            "母公司凭借持有的股份影响或决定子公司的重大事项。"
+          ],
+          [
+            "有限责任",
+            "母公司作为股东通常只在出资责任范围内承担风险。"
+          ]
+        ],
+        "examTip": "抓住法律独立与经济统一这条主线，明确子公司具有法人资格，分公司通常不具有法人资格。"
+      },
+      {
+        "id": "i17",
+        "lv": "S",
+        "exam": "22论述",
+        "name": "跨国战略联盟",
+        "sub": "合作形式、四大动机与潜在风险",
+        "logic": "跨国战略联盟是不同国家的企业尤其是竞争对手，为实现共同战略目标而建立的合作关系，可采取股权合资或短期研发协议等形式。",
+        "plain": "两家竞争企业可以一起出钱搞研发、开拓市场，但合作时也可能让对方低成本学走技术、获得市场资源。",
+        "chains": [
+          [
+            "研发成本高且风险大",
+            "建立战略联盟",
+            "分摊成本与风险、优势互补",
+            "共拓市场、制定行业标准"
+          ],
+          [
+            "共享技术与市场资源",
+            "对手低成本获取核心能力",
+            "自身竞争优势可能削弱"
+          ]
+        ],
+        "keywords": [
+          "股权合资",
+          "研发协议",
+          "风险分摊",
+          "优势互补"
+        ],
+        "kwPlain": [
+          [
+            "战略联盟",
+            "企业为了共同目标约定合作，同时保留各自的独立性。"
+          ],
+          [
+            "股权合资",
+            "合作双方共同出资成立企业并分享收益。"
+          ],
+          [
+            "研发协议",
+            "双方约定一起开发技术，分担费用并约定成果归属。"
+          ]
+        ],
+        "examTip": "论述按概念、形式、动机、缺点展开。动机写全分摊研发风险成本、优势互补、共拓市场、制定标准。"
+      },
+      {
+        "id": "i18",
+        "lv": "A",
+        "exam": "高频核心",
+        "name": "公司内贸易与转移价格",
+        "sub": "集团内部交易及其定价动因",
+        "logic": "公司内贸易是跨国公司关联成员之间的跨境交易。转移价格是集团内部交易采用的价格，可由内部协调确定，可能偏离独立市场交易价格。",
+        "plain": "集团成员之间买卖商品、技术或服务也要定价，内部价格会影响各家公司的成本和利润。",
+        "chains": [
+          [
+            "内部定价影响利润分布",
+            "利润向低税国转移",
+            "产生跨国避税动机"
+          ],
+          [
+            "调整内部交易条件",
+            "应对外汇管制、汇率风险与政治风险",
+            "支持子公司抢占市场"
+          ]
+        ],
+        "keywords": [
+          "公司内贸易",
+          "转移价格",
+          "利润转移",
+          "风险规避"
+        ],
+        "kwPlain": [
+          [
+            "公司内贸易",
+            "同一集团在不同国家的成员企业之间做买卖。"
+          ],
+          [
+            "转移价格",
+            "集团成员相互交易时采用的内部结算价格。"
+          ],
+          [
+            "利润转移",
+            "内部交易价格变化会改变利润在集团成员之间的分布。"
+          ]
+        ],
+        "examTip": "先解释两个概念，再答跨国避税、规避外汇管制与汇率风险、规避政治风险、支持子公司抢市场。实际定价须遵守独立交易原则。"
+      },
+      {
+        "id": "i19",
+        "lv": "S",
+        "exam": "15名解",
+        "name": "对外投资保险制度",
+        "sub": "政策性保险与三大政治风险",
+        "logic": "对外投资保险制度是资本输出国政府通过专门机构，为本国投资者的海外投资提供政治风险保障，并在承保损失发生后按约定赔偿的政策性保险制度。",
+        "plain": "企业到国外投资，如果因财产被征收、发生战乱或资金无法汇回而受损，可以按保险合同申请赔偿。",
+        "chains": [
+          [
+            "资本输出国政府设立专门机构",
+            "承保海外投资政治风险",
+            "按约定赔偿损失",
+            "鼓励对外投资"
+          ],
+          [
+            "征收或国有化、战争与内乱、汇兑限制",
+            "海外投资受损",
+            "触发相应保险保障"
+          ]
+        ],
+        "keywords": [
+          "政策性保险",
+          "征收与国有化",
+          "战争与内乱",
+          "汇兑限制"
+        ],
+        "kwPlain": [
+          [
+            "征收与国有化",
+            "东道国政府采取措施取得投资者的财产或控制权。"
+          ],
+          [
+            "战争与内乱",
+            "武装冲突或社会动乱导致投资项目遭受损失。"
+          ],
+          [
+            "汇兑限制",
+            "投资者因政府管制无法正常兑换或汇出资金。"
+          ]
+        ],
+        "examTip": "名解写清资本输出国政府专门机构、政策性保险和三大政治风险，一般经营亏损不属于此类政治风险。"
+      }
+    ]
+  },
+  {
+    "id": "i_c4",
+    "title": "第四章 对外直接投资的效应与投资环境",
+    "sections": [
+      {
+        "id": "i20",
+        "lv": "S",
+        "exam": "14论述",
+        "name": "对外直接投资的母国效应（产业结构效应）",
+        "sub": "四大积极效应与产业空心化风险",
+        "logic": "对外直接投资通过全球资源配置、边际产业转移和技术反向溢出促进母国产业升级，也可能造成短期资本外流、产业空心化和就业转移。",
+        "plain": "企业去国外建厂，可以补充资源、带回技术并带动设备出口，但国内产业和工作岗位也可能随之转移。",
+        "chains": [
+          [
+            "对外直接投资",
+            "资源补缺、边际产业转移、技术反向溢出",
+            "产业结构升级并带动设备出口"
+          ],
+          [
+            "资本与生产环节外移",
+            "国内投资和就业机会减少",
+            "产业空心化风险上升"
+          ]
+        ],
+        "keywords": [
+          "资源补缺",
+          "边际产业转移",
+          "技术反向溢出",
+          "产业空心化"
+        ],
+        "kwPlain": [
+          [
+            "边际产业转移",
+            "把国内比较优势逐渐减弱的产业转移到更适合生产的地方。"
+          ],
+          [
+            "技术反向溢出",
+            "企业从海外学到新技术，再带回国内应用。"
+          ],
+          [
+            "产业空心化",
+            "大量生产活动外迁后，国内产业基础和就业支撑减弱。"
+          ]
+        ],
+        "examTip": "论述先写资源补缺、产业升级、技术回流、设备出口，再写短期资本外流、产业空心化与就业转移，重点解释产业升级机制。"
+      },
+      {
+        "id": "i21",
+        "lv": "A",
+        "exam": "高频重点",
+        "name": "对外直接投资的东道国效应",
+        "sub": "外资流入的促进作用与潜在代价",
+        "logic": "外资进入可填补东道国资金缺口，促进技术和管理经验外溢，增加就业、税收与出口，也可能挤出本土企业并带来国际收支和产业控制风险。",
+        "plain": "外资企业来当地投资能带来资金、技术和岗位，但也可能挤压本地企业的发展空间，并把赚到的利润汇回国外。",
+        "chains": [
+          [
+            "外资流入",
+            "填补资金缺口、技术与管理外溢",
+            "增加就业和税收",
+            "促进出口"
+          ],
+          [
+            "外资竞争与利润汇回",
+            "挤出本土企业、增加国际收支压力",
+            "关键产业可能受外资控制"
+          ]
+        ],
+        "keywords": [
+          "资金缺口",
+          "技术管理外溢",
+          "挤出效应",
+          "利润汇回"
+        ],
+        "kwPlain": [
+          [
+            "资金缺口",
+            "当地发展需要的钱超过了自身能够筹集的资金。"
+          ],
+          [
+            "技术管理外溢",
+            "本地企业通过合作、模仿和人才流动学到先进经验。"
+          ],
+          [
+            "挤出效应",
+            "外资企业占据市场和资源后，本地企业的发展空间缩小。"
+          ]
+        ],
+        "examTip": "从接受投资的一方作答。积极面写资金、技术管理、就业税收、出口，消极面写本土企业受挤压、利润汇回和关键产业控制风险。"
+      },
+      {
+        "id": "i22",
+        "lv": "S",
+        "exam": "22名解",
+        "name": "国际投资环境与评估方法",
+        "sub": "五类环境因素、软硬环境与三种评估法",
+        "logic": "国际投资环境是影响国际投资活动及其收益和风险的各种外部条件的总和，涵盖政治、经济、法律、基础设施和社会文化等因素。",
+        "plain": "企业决定去哪里投资，既要看交通、电力等设施是否完善，也要看政策、法律和社会环境是否适合经营。",
+        "chains": [
+          [
+            "基础设施等硬环境＋政治、经济、法律、文化等软环境",
+            "影响投资成本、收益与风险"
+          ],
+          [
+            "冷热国对比法、等级评分法、道氏评估法",
+            "综合评价投资环境",
+            "辅助投资决策"
+          ]
+        ],
+        "keywords": [
+          "软硬环境",
+          "冷热国对比法",
+          "等级评分法",
+          "道氏评估法"
+        ],
+        "kwPlain": [
+          [
+            "冷热国对比法",
+            "从多个方面比较投资条件，判断哪个投资地更有吸引力。"
+          ],
+          [
+            "等级评分法",
+            "给各项投资条件划分等级并打分，再综合比较。"
+          ],
+          [
+            "道氏评估法",
+            "结合企业具体投资项目，分析当地经营条件和潜在风险。"
+          ]
+        ],
+        "examTip": "名解先写外部条件总和，再列五类因素。硬环境突出物质设施，软环境突出制度和社会条件，评估方法记全三种。"
+      },
+      {
+        "id": "i23",
+        "lv": "A",
+        "exam": "大纲核心",
+        "name": "对外直接投资中的政府行为与议价能力",
+        "sub": "鼓励与限制措施、过时契约模型",
+        "logic": "东道国政府通过鼓励和限制措施调节外资。过时契约模型认为，随着企业沉没成本增加和退出难度上升，议价优势可能由企业转向东道国政府。",
+        "plain": "建厂前企业可以挑选投资地点，政府愿意提供优惠。建厂后大量资金难以收回，企业搬走更难，政府谈条件时就更有优势。",
+        "chains": [
+          [
+            "吸引外资",
+            "税收优惠等鼓励措施",
+            "引导外资经营",
+            "股权限制、当地成分要求等限制措施"
+          ],
+          [
+            "投资前企业选择多、议价能力强",
+            "投资后沉没成本增加",
+            "退出成本上升",
+            "政府议价能力增强",
+            "原契约可能被重新谈判"
+          ]
+        ],
+        "keywords": [
+          "税收优惠",
+          "当地成分要求",
+          "沉没成本",
+          "过时契约"
+        ],
+        "kwPlain": [
+          [
+            "当地成分要求",
+            "政府要求企业使用一定比例的本地原料或零部件。"
+          ],
+          [
+            "沉没成本",
+            "已经投入且即使退出项目也难以收回的钱。"
+          ],
+          [
+            "过时契约",
+            "投资落地后双方谈判实力发生变化，原来的协议可能面临重新谈判。"
+          ]
+        ],
+        "examTip": "先区分鼓励与限制措施，再按投资前、投资后解释议价能力变化，点明沉没成本增加是过时契约模型的核心机制。"
+      }
+    ]
+  }
+];
+
+const BOOKS = [
+  {
+    id: 'b1', icon: '📘', theme: 'theme-b1', unlocked: true,
+    title: '一、国际贸易理论与政策', shortName: '国际贸易', wt: '35%~40%',
+    plain: '第一步：先把货卖出去，应对各国关税与非关税壁垒',
+    chapters: BOOK1_CHAPTERS
+  },
+  {
+    id: 'b2', icon: '📗', theme: 'theme-b2', unlocked: true,
+    title: '二、国际直接投资与跨国公司', shortName: '国际投资', wt: '约 25%',
+    plain: '第二步：货卖不进去→干脆去外国建厂/并购绕开壁垒，变成跨国公司',
+    chapters: BOOK2_CHAPTERS
+  },
+  {
+    id: 'b3', icon: '📙', theme: 'theme-b3', unlocked: false,
+    title: '三、国际金融', shortName: '国际金融', wt: '25%~30%',
+    plain: '第三步：跨国经营要换汇、防汇率风险、借外币、看懂国际收支与金融危机',
+    chapters: []
+  },
+  {
+    id: 'b4', icon: '📕', theme: 'theme-b4', unlocked: false,
+    title: '四、国际商务环境与运营', shortName: '商务运营', wt: '10%~15%',
+    plain: '第四步：落地后的全球营销、供应链、国际税务与跨文化/政治风险管控',
+    chapters: []
+  }
+];
+
+/* =====================================================================
+   状态管理（localStorage 持久化，100% 兼容原有打卡记录）
+   ===================================================================== */
+const STORE_KEY = 'mib434_brace_board_v2';
+const defaultState = {
+  globalLevel: 3,
+  activeBook: 'all',     // 'all' | 'b1' | 'b2'
+  viewMode: 'auto',      // 'auto' | 'tree' | 'flow'
+  openBooks: { b1: true, b2: true },
+  openChapters: {},
+  openSections: {},
+  done: {},
+  doubts: {},
+  filter: 'all',
+  search: '',
+  showPlain: true,
+  mask: false,
+  zoom: 1
+};
+
+function getEffectiveView(){
+  if(state.viewMode === 'tree' || state.viewMode === 'flow') return state.viewMode;
+  return (typeof window !== 'undefined' && window.innerWidth > 0 && window.innerWidth < 900) ? 'flow' : 'tree';
+}
+
+function applyGlobalLevel(st, lvl){
+  st.globalLevel = lvl;
+  st.openBooks = {};
+  st.openChapters = {};
+  st.openSections = {};
+  BOOKS.filter(b => b.unlocked).forEach(b => {
+    st.openBooks[b.id] = lvl >= 2;
+    b.chapters.forEach(ch => {
+      st.openChapters[ch.id] = lvl >= 3;
+      ch.sections.forEach(s => {
+        st.openSections[s.id] = lvl >= 4;
+      });
+    });
+  });
+  return st;
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return applyGlobalLevel(structuredClone(defaultState), 3);
+    const parsed = JSON.parse(raw);
+    const merged = Object.assign(structuredClone(defaultState), parsed);
+    // Migrate legacy openBook1 & ensure newly unlocked books initialize cleanly
+    if(!merged.openBooks || typeof merged.openBooks !== 'object') merged.openBooks = {};
+    if(typeof parsed.openBook1 === 'boolean' && !('b1' in merged.openBooks)){
+      merged.openBooks.b1 = parsed.openBook1;
+    }
+    BOOKS.filter(b => b.unlocked).forEach(b => {
+      if(!(b.id in merged.openBooks)) merged.openBooks[b.id] = merged.globalLevel >= 2;
+      b.chapters.forEach(ch => {
+        if(!(ch.id in merged.openChapters)) merged.openChapters[ch.id] = merged.globalLevel >= 3;
+        ch.sections.forEach(s => {
+          if(!(s.id in merged.openSections)) merged.openSections[s.id] = merged.globalLevel >= 4;
+        });
+      });
+    });
+    return merged;
+  }catch(e){
+    return applyGlobalLevel(structuredClone(defaultState), 3);
+  }
+}
+
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+let state = loadState();
+
+/* =====================================================================
+   过滤辅助
+   ===================================================================== */
+function sectionMatches(sec, ch, book){
+  if(state.filter === 'S' && sec.lv !== 'S') return false;
+  if(state.filter === 'calc' && !sec.calc && !sec.formula) return false;
+  if(state.filter === 'doubt' && !(sec.id in state.doubts)) return false;
+  const q = state.search.trim().toLowerCase();
+  if(!q) return true;
+  const hay = [
+    book.title, ch.title, sec.name, sec.sub, sec.logic, sec.plain, sec.exam, sec.examTip,
+    ...(sec.chains||[]).flat(), ...(sec.keywords||[]), ...(sec.kwPlain||[]).flat()
+  ].join(' ').toLowerCase();
+  return hay.includes(q);
+}
+
+function getAllSections(bookFilter){
+  const list = [];
+  BOOKS.filter(b => b.unlocked && (!bookFilter || bookFilter === 'all' || b.id === bookFilter)).forEach(book => {
+    book.chapters.forEach(ch => ch.sections.forEach(sec => list.push({ book, ch, sec })));
+  });
+  return list;
+}
+
+function esc(str){
+  return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* =====================================================================
+   渲染大括号术语树（多书通用）
+   ===================================================================== */
+function renderBookChapters(book, isFiltering){
+  const visibleChapters = book.chapters.map(ch => {
+    const secs = ch.sections.filter(s => sectionMatches(s, ch, book));
+    return { ...ch, visibleSections: secs };
+  }).filter(ch => !isFiltering || ch.visibleSections.length > 0);
+
+  if(visibleChapters.length === 0){
+    return '';
+  }
+
+  return visibleChapters.map(ch => {
+    const chDone = ch.sections.filter(s => state.done[s.id]).length;
+    const chAllDone = chDone === ch.sections.length && ch.sections.length > 0;
+    const chOpen = isFiltering ? true : !!state.openChapters[ch.id];
+
+    let secHtml = '';
+    if(chOpen){
+      secHtml = ch.visibleSections.map(sec => {
+        const isDone = !!state.done[sec.id];
+        const isDoubt = sec.id in state.doubts;
+        const secOpen = isFiltering ? (state.globalLevel >= 4 || !!state.openSections[sec.id] || state.filter === 'calc' || state.filter === 'doubt') : !!state.openSections[sec.id];
+        const maskL3 = state.globalLevel === 3 && !secOpen ? 'maskable' : '';
+        const maskL4 = 'maskable';
+
+        const detailHtml = secOpen ? `
+          <div class="brace-col" data-brace></div>
+          <div class="children-col tight">
+            <div class="node-detail">
+              <div class="detail-main">
+                ${sec.chains && sec.chains.length ? `
+                <div class="d-row">
+                  <span class="d-label chain">➡️ 因果递推链（手抄直接画箭头）</span>
+                  <div class="chain-box ${maskL4}" data-peek>
+                    ${sec.chains.map(chArr => `<div class="chain-row">${chArr.map((step, i) => `${i > 0 ? '<span class="chain-arrow">→</span>' : ''}<span class="chain-node">${esc(step)}</span>`).join('')}</div>`).join('')}
+                  </div>
+                </div>` : ''}
+                <div class="d-row">
+                  <span class="d-label kw">${sec.chains && sec.chains.length ? '🎯 并列要点 / 分类 / 局限' : '🎯 规范术语与核心关键词（手抄重点）'}</span>
+                  <div class="kw-list ${maskL4}" data-peek>
+                    ${sec.keywords.map(k => `<span class="kw-chip">${esc(k)}</span>`).join('')}
+                  </div>
+                </div>
+                ${sec.formula ? `
+                <div class="d-row">
+                  <span class="d-label formula">🧮 必背公式与计算母题</span>
+                  <div class="d-formula ${maskL4}" data-peek>${esc(sec.formula)}</div>
+                </div>` : ''}
+                <div class="d-row">
+                  <span class="d-label exam">📌 历年真题考法</span>
+                  <div class="d-exam">${esc(sec.examTip)}</div>
+                </div>
+                <div class="d-note-row">
+                  <input class="d-note-input" data-note-sec="${sec.id}" value="${esc(state.doubts[sec.id] || '')}" placeholder="有疑问写这里，自动记入「❓不会清单」…" />
+                </div>
+              </div>
+              <div class="detail-aside">
+                <div>
+                  <span class="d-label plain">💡 一句总懂</span>
+                  <div class="aside-plain">${esc(sec.plain)}</div>
+                </div>
+                ${sec.kwPlain && sec.kwPlain.length ? `
+                <div>
+                  <span class="d-label plain">📖 关键词逐词大白话</span>
+                  <ul class="aside-kw-list">
+                    ${sec.kwPlain.map(([k, v]) => `<li class="aside-kw-item"><b>${esc(k)}：</b>${esc(v)}</li>`).join('')}
+                  </ul>
+                </div>` : ''}
+                <div class="aside-logic">🔗 演进定位：${esc(sec.logic)}</div>
+              </div>
+            </div>
+          </div>` : '';
+
+        return `
+          <div class="branch" data-branch>
+            <div class="node-sec ${isDone ? 'done' : ''} ${isDoubt ? 'doubt' : ''}" data-toggle-sec="${sec.id}">
+              <div class="sec-top">
+                <span class="chk ${isDone ? 'checked' : ''}" data-chk-sec="${sec.id}" title="标记为已抄完">${isDone ? '✓' : ''}</span>
+                <div class="sec-main">
+                  <div class="sec-name ${maskL3}" data-peek>${esc(sec.name)}</div>
+                  <div class="sec-sub ${maskL3}" data-peek>${esc(sec.sub)}</div>
+                  <div class="sec-badges">
+                    <span class="b-lv ${sec.lv}">${sec.lv}级</span>
+                    ${sec.exam ? `<span class="b-exam">${esc(sec.exam)}</span>` : ''}
+                    ${sec.calc ? '<span class="b-calc">🧮 计算</span>' : ''}
+                    <div class="sec-acts">
+                      <button class="doubt-btn ${isDoubt ? 'on' : ''}" data-doubt-sec="${sec.id}" title="标记不会，汇总后发回讨论">❓${isDoubt ? '已标' : '不会'}</button>
+                      <span class="expand-chip">${secOpen ? '收起' : '关键词 ▸'}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            ${detailHtml}
+          </div>`;
+      }).join('');
+    }
+
+    const maskL2 = state.globalLevel === 2 && !chOpen ? 'maskable' : '';
+    return `
+      <div class="branch" data-branch>
+        <div class="node-ch ${book.theme} ${chAllDone ? 'done' : ''}" data-toggle-ch="${ch.id}">
+          <div class="ch-head">
+            <div class="ch-title ${maskL2}" data-peek>${esc(ch.title)}</div>
+            <span class="expand-chip">${chOpen ? '收起' : `${ch.visibleSections.length}节 ▸`}</span>
+          </div>
+          <div class="side-hint">${esc(ch.whyPlain)}</div>
+          <div class="ch-meta">
+            <span>已抄 ${chDone}/${ch.sections.length}</span>
+            <span>${chAllDone ? '✅ 本章已抄完' : '点击展开/收起'}</span>
+          </div>
+        </div>
+        ${chOpen ? `<div class="brace-col" data-brace></div><div class="children-col tight">${secHtml}</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+/* =====================================================================
+   渲染纵向速览流（手机 / iPad 竖屏默认，适合刷印象与触控遮罩背诵）
+   ===================================================================== */
+function renderFlowBookChapters(book, isFiltering){
+  const visibleChapters = book.chapters.map(ch => {
+    const secs = ch.sections.filter(s => sectionMatches(s, ch, book));
+    return { ...ch, visibleSections: secs };
+  }).filter(ch => !isFiltering || ch.visibleSections.length > 0);
+
+  if(visibleChapters.length === 0) return '';
+
+  return visibleChapters.map(ch => {
+    const chDone = ch.sections.filter(s => state.done[s.id]).length;
+    const chAllDone = chDone === ch.sections.length && ch.sections.length > 0;
+    const chOpen = isFiltering ? true : !!state.openChapters[ch.id];
+
+    let secHtml = '';
+    if(chOpen){
+      secHtml = ch.visibleSections.map(sec => {
+        const isDone = !!state.done[sec.id];
+        const isDoubt = sec.id in state.doubts;
+        const secOpen = isFiltering ? (state.globalLevel >= 4 || !!state.openSections[sec.id] || state.filter === 'calc' || state.filter === 'doubt') : !!state.openSections[sec.id];
+        const maskL3 = state.globalLevel === 3 && !secOpen ? 'maskable' : '';
+        const maskL4 = 'maskable';
+
+        const detailHtml = secOpen ? `
+          <div class="flow-detail">
+            ${sec.chains && sec.chains.length ? `
+            <div class="d-row">
+              <span class="d-label chain">➡️ 因果递推链（按箭头顺下来记）</span>
+              <div class="chain-box ${maskL4}" data-peek>
+                ${sec.chains.map(chArr => `<div class="chain-row">${chArr.map((step, i) => `${i > 0 ? '<span class="chain-arrow">→</span>' : ''}<span class="chain-node">${esc(step)}</span>`).join('')}</div>`).join('')}
+              </div>
+            </div>` : ''}
+            <div class="d-row">
+              <span class="d-label kw">${sec.chains && sec.chains.length ? '🎯 并列要点 / 分类 / 局限' : '🎯 规范术语与核心关键词'}</span>
+              <div class="kw-list ${maskL4}" data-peek>
+                ${sec.keywords.map(k => `<span class="kw-chip">${esc(k)}</span>`).join('')}
+              </div>
+            </div>
+            ${sec.formula ? `
+            <div class="d-row">
+              <span class="d-label formula">🧮 必背公式与计算母题</span>
+              <div class="d-formula ${maskL4}" data-peek>${esc(sec.formula)}</div>
+            </div>` : ''}
+            <div class="flow-aside">
+              <div>
+                <span class="d-label plain">💡 一句总懂</span>
+                <div class="aside-plain">${esc(sec.plain)}</div>
+              </div>
+              ${sec.kwPlain && sec.kwPlain.length ? `
+              <div>
+                <span class="d-label plain">📖 关键词逐词大白话</span>
+                <ul class="aside-kw-list">
+                  ${sec.kwPlain.map(([k, v]) => `<li class="aside-kw-item"><b>${esc(k)}：</b>${esc(v)}</li>`).join('')}
+                </ul>
+              </div>` : ''}
+              <div class="aside-logic">🔗 演进定位：${esc(sec.logic)}</div>
+            </div>
+            <div class="d-row">
+              <span class="d-label exam">📌 历年真题考法</span>
+              <div class="d-exam">${esc(sec.examTip)}</div>
+            </div>
+            <div class="d-note-row">
+              <input class="d-note-input" data-note-sec="${sec.id}" value="${esc(state.doubts[sec.id] || '')}" placeholder="有疑问写这里，自动记入「❓不会清单」…" />
+            </div>
+          </div>` : '';
+
+        return `
+          <article class="flow-sec ${isDone ? 'done' : ''} ${isDoubt ? 'doubt' : ''}">
+            <div class="flow-sec-hd" data-toggle-sec="${sec.id}">
+              <div class="sec-top">
+                <span class="chk ${isDone ? 'checked' : ''}" data-chk-sec="${sec.id}" title="标记为已掌握">${isDone ? '✓' : ''}</span>
+                <div class="sec-main">
+                  <div class="sec-name ${maskL3}" data-peek>${esc(sec.name)}</div>
+                  <div class="sec-sub ${maskL3}" data-peek>${esc(sec.sub)}</div>
+                  <div class="sec-badges">
+                    <span class="b-lv ${sec.lv}">${sec.lv}级</span>
+                    ${sec.exam ? `<span class="b-exam">${esc(sec.exam)}</span>` : ''}
+                    ${sec.calc ? '<span class="b-calc">🧮 计算</span>' : ''}
+                    <div class="sec-acts">
+                      <button class="doubt-btn ${isDoubt ? 'on' : ''}" data-doubt-sec="${sec.id}">❓${isDoubt ? '已标' : '不会'}</button>
+                      <span class="expand-chip">${secOpen ? '收起 ▴' : '详卡 ▾'}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            ${detailHtml}
+          </article>`;
+      }).join('');
+    }
+
+    const maskL2 = state.globalLevel === 2 && !chOpen ? 'maskable' : '';
+    return `
+      <section class="flow-ch ${book.theme} ${chAllDone ? 'done' : ''}">
+        <div class="flow-ch-hd" data-toggle-ch="${ch.id}">
+          <div class="flow-ch-row">
+            <div class="flow-ch-title ${maskL2}" data-peek>${esc(ch.title)}</div>
+            <span class="expand-chip">${chOpen ? '收起 ▴' : `${ch.visibleSections.length}节 ▾`}</span>
+          </div>
+          <div class="side-hint">${esc(ch.whyPlain)}</div>
+          <div class="flow-ch-meta">
+            <span>已掌握 ${chDone}/${ch.sections.length}</span>
+            <span>${chAllDone ? '✅ 本章已刷完' : '点击展开/收起'}</span>
+          </div>
+        </div>
+        ${chOpen ? `<div class="flow-sections">${secHtml}</div>` : ''}
+      </section>`;
+  }).join('');
+}
+
+function renderFlowView(targetBooks, isFiltering){
+  const booksHtmlArr = [];
+  targetBooks.forEach(book => {
+    if(!book.unlocked){
+      booksHtmlArr.push(`
+        <section class="flow-book locked">
+          <div class="flow-book-hd">
+            <div class="flow-book-row">
+              <span class="flow-book-title">${book.icon} ${esc(book.title)}</span>
+              <span class="book-wt" style="background:#eef2f6;color:#64748b">${esc(book.wt)}</span>
+            </div>
+            <div class="side-hint">💡 ${esc(book.plain)}</div>
+            <div class="flow-book-meta" style="color:#94a3b8"><span>🔒 后续补全推送更新</span></div>
+          </div>
+        </section>`);
+      return;
+    }
+
+    const totalSec = book.chapters.reduce((acc, c) => acc + c.sections.length, 0);
+    const bookDone = book.chapters.reduce((acc, c) => acc + c.sections.filter(s => state.done[s.id]).length, 0);
+    const chHtml = renderFlowBookChapters(book, isFiltering);
+    if(isFiltering && !chHtml) return;
+    const showCh = isFiltering || !!state.openBooks[book.id];
+
+    booksHtmlArr.push(`
+      <section class="flow-book ${book.theme}">
+        <div class="flow-book-hd" data-toggle-book="${book.id}">
+          <div class="flow-book-row">
+            <span class="flow-book-title">${book.icon} ${esc(book.title)}</span>
+            <span class="book-wt">${esc(book.wt)}</span>
+          </div>
+          <div class="side-hint">💡 ${esc(book.plain)}</div>
+          <div class="flow-book-meta">
+            <span>${book.chapters.length} 章 · 已掌握 ${bookDone}/${totalSec}</span>
+            <span style="margin-left:auto">${showCh ? '收起章节 ▴' : `展开 ${book.chapters.length} 章 ▾`}</span>
+          </div>
+        </div>
+        ${showCh ? `<div class="flow-chapters">${chHtml}</div>` : ''}
+      </section>`);
+  });
+
+  if(booksHtmlArr.length === 0){
+    booksHtmlArr.push(`<div class="flow-book"><div class="empty-tip">当前筛选条件下暂无考点。<br><button class="btn-ghost" style="margin-top:10px" onclick="resetFilters()">恢复显示全部</button></div></div>`);
+  }
+
+  return `
+    <div class="flow-root">
+      <div class="flow-banner">
+        <div class="flow-banner-top">
+          <h1>434 国际商务专业基础 · 速览背诵流</h1>
+          <span class="flow-banner-tag">已解锁 2/4 册</span>
+        </div>
+        <div class="side-hint">💡 四本书串联故事：先卖货遇壁垒（国贸）→ 出海建厂绕壁垒（投资）→ 换汇防风险看危机（金融）→ 落地营销管供应链交税（运营）</div>
+      </div>
+      <div class="flow-mask-tip">
+        <span>🙈 背诵遮罩已开：点击任意模糊块可单独揭晓</span>
+      </div>
+      ${booksHtmlArr.join('')}
+    </div>`;
+}
+
+let lastEffectiveView = getEffectiveView();
+
+function render(){
+  const stage = document.getElementById('stage');
+  const view = getEffectiveView();
+  lastEffectiveView = view;
+
+  const scopeSecs = getAllSections(state.activeBook);
+  const doneCount = scopeSecs.filter(x => state.done[x.sec.id]).length;
+  const doubtIds = Object.keys(state.doubts);
+
+  const activeBookObj = BOOKS.find(b => b.id === state.activeBook);
+  document.getElementById('progLabel').textContent = activeBookObj ? `${activeBookObj.icon} ${activeBookObj.shortName}已掌握：` : '📊 两册已掌握：';
+  document.getElementById('progTxt').textContent = `${doneCount} / ${scopeSecs.length}`;
+  document.getElementById('progFill').style.width = `${scopeSecs.length ? Math.round(doneCount / scopeSecs.length * 100) : 0}%`;
+  document.getElementById('doubtCnt').textContent = doubtIds.length;
+  document.getElementById('doubtDrawerBtn').classList.toggle('warn-on', doubtIds.length > 0);
+  document.getElementById('maskBtn').classList.toggle('on', state.mask);
+  document.body.classList.toggle('mask-on', state.mask);
+  document.body.classList.toggle('hide-plain', !state.showPlain);
+  document.body.classList.toggle('mode-flow', view === 'flow');
+  document.body.classList.toggle('mode-tree', view === 'tree');
+
+  const pBtn = document.getElementById('plainBtn');
+  pBtn.classList.toggle('on', state.showPlain);
+  pBtn.textContent = state.showPlain ? '💬 旁白解释：开' : '💬 旁白解释：关';
+
+  const vBtn = document.getElementById('viewToggleBtn');
+  if(vBtn){
+    vBtn.classList.toggle('on', state.viewMode !== 'auto');
+    vBtn.textContent = view === 'flow' ? '🌳 切大括号树' : '📱 速览流';
+  }
+  const mvBtn = document.getElementById('mViewBtn');
+  if(mvBtn){
+    mvBtn.classList.toggle('on', view === 'tree');
+    mvBtn.textContent = view === 'flow' ? '🌳 树图' : '📱 速览';
+  }
+  const mMask = document.getElementById('mMaskBtn');
+  if(mMask) mMask.classList.toggle('on', state.mask);
+  const mPlain = document.getElementById('mPlainBtn');
+  if(mPlain) mPlain.classList.toggle('on', state.showPlain);
+
+  stage.style.transform = view === 'tree' ? `scale(${state.zoom})` : '';
+
+  document.querySelectorAll('.lvl-btn, .m-lvl-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.lvl) === state.globalLevel));
+  document.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b.dataset.filter === state.filter));
+  document.querySelectorAll('.bpill').forEach(b => b.classList.toggle('active', b.dataset.book === state.activeBook));
+  document.querySelectorAll('.zoom-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.zoom) === state.zoom));
+
+  const isFiltering = state.filter !== 'all' || state.search.trim() !== '';
+  const targetBooks = BOOKS.filter(b => {
+    if(state.activeBook !== 'all') return b.id === state.activeBook;
+    if(isFiltering) return b.unlocked;
+    return true;
+  });
+
+  if(view === 'flow'){
+    stage.innerHTML = renderFlowView(targetBooks, isFiltering);
+    bindStageEvents();
+    return;
+  }
+
+  let booksHtmlArr = [];
+  targetBooks.forEach(book => {
+    if(!book.unlocked){
+      booksHtmlArr.push(`
+        <div class="branch">
+          <div class="node-book locked" title="后续补全推送更新">
+            <div class="book-top">
+              <span class="book-title">${book.icon} ${esc(book.title)}</span>
+              <span class="book-wt" style="background:#eef2f6;color:#64748b">${esc(book.wt)}</span>
+            </div>
+            <div class="side-hint">💡 ${esc(book.plain)}</div>
+            <div class="book-foot" style="color:#94a3b8"><span>🔒 后续补全推送更新</span></div>
+          </div>
+        </div>`);
+      return;
+    }
+
+    const totalSec = book.chapters.reduce((acc, c) => acc + c.sections.length, 0);
+    const bookDone = book.chapters.reduce((acc, c) => acc + c.sections.filter(s => state.done[s.id]).length, 0);
+    const chHtml = renderBookChapters(book, isFiltering);
+    if(isFiltering && !chHtml) return;
+    const showCh = isFiltering || !!state.openBooks[book.id];
+
+    booksHtmlArr.push(`
+      <div class="branch" data-branch>
+        <div class="node-book ${book.theme}" data-toggle-book="${book.id}">
+          <div class="book-top">
+            <span class="book-title">${book.icon} ${esc(book.title)}</span>
+            <span class="book-wt">${esc(book.wt)}</span>
+          </div>
+          <div class="side-hint">💡 ${esc(book.plain)}</div>
+          <div class="book-foot">
+            <span>${book.chapters.length} 章 · ${bookDone}/${totalSec} 已掌握</span>
+            <span>${showCh ? '收起章节 ▾' : `展开 ${book.chapters.length} 章 ▸`}</span>
+          </div>
+        </div>
+        ${showCh ? `<div class="brace-col" data-brace></div><div class="children-col">${chHtml}</div>` : ''}
+      </div>`);
+  });
+
+  if(booksHtmlArr.length === 0){
+    booksHtmlArr.push(`<div class="node-detail" style="width:320px"><div class="empty-tip" style="padding:18px;width:100%">当前筛选条件下暂无考点。<br><button class="btn-ghost" style="margin-top:8px" onclick="resetFilters()">恢复显示全部</button></div></div>`);
+  }
+
+  stage.innerHTML = `
+    <div class="branch" data-branch>
+      <div class="node-root">
+        <div class="tag">434 专业基础总纲</div>
+        <h1>国际商务专业基础</h1>
+        <p class="sub-txt">四大模块体系：国际贸易 → 国际直接投资 → 国际金融 → 国际商务环境与运营</p>
+        <div class="side-hint">💡 串联故事：先卖货遇壁垒 → 出海建厂绕壁垒 → 换汇防风险看危机 → 落地营销管供应链交税</div>
+      </div>
+      <div class="brace-col" data-brace></div>
+      <div class="children-col">
+        ${booksHtmlArr.join('')}
+      </div>
+    </div>
+  `;
+
+  bindStageEvents();
+  requestAnimationFrame(drawAllBraces);
+}
+
+/* =====================================================================
+   像素级精准绘制手写风大括号 SVG
+   ===================================================================== */
+function drawAllBraces(){
+  const branches = document.querySelectorAll('[data-branch]');
+  branches.forEach(br => {
+    const braceCol = br.querySelector(':scope > [data-brace]');
+    const childrenCol = br.querySelector(':scope > .children-col');
+    const parentEl = br.firstElementChild;
+    if(!braceCol || !childrenCol || !parentEl) return;
+
+    const kids = Array.from(childrenCol.children).filter(el => el.offsetHeight > 0);
+    if(!kids.length){ braceCol.innerHTML = ''; return; }
+
+    const colRect = braceCol.getBoundingClientRect();
+    const scale = state.zoom || 1;
+    const H = colRect.height / scale;
+    const W = colRect.width / scale;
+    if(H <= 0 || W <= 0) return;
+
+    const pRect = parentEl.getBoundingClientRect();
+    const yParent = (pRect.top + pRect.height / 2 - colRect.top) / scale;
+
+    if(kids.length === 1){
+      const firstCard = kids[0].firstElementChild || kids[0];
+      const kRect = firstCard.getBoundingClientRect();
+      const yK = (kRect.top + kRect.height / 2 - colRect.top) / scale;
+      const d = `M 0 ${yParent.toFixed(1)} C ${(W*0.45).toFixed(1)} ${yParent.toFixed(1)}, ${(W*0.55).toFixed(1)} ${yK.toFixed(1)}, ${W.toFixed(1)} ${yK.toFixed(1)}`;
+      braceCol.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="var(--brace)" stroke-width="2" stroke-linecap="round"/></svg>`;
+      return;
+    }
+
+    const firstCard = kids[0].firstElementChild || kids[0];
+    const lastCard = kids[kids.length - 1].firstElementChild || kids[kids.length - 1];
+    const r1 = firstCard.getBoundingClientRect();
+    const r2 = lastCard.getBoundingClientRect();
+
+    const y1 = (r1.top + r1.height / 2 - colRect.top) / scale;
+    const y2 = (r2.top + r2.height / 2 - colRect.top) / scale;
+    const span = Math.max(20, y2 - y1);
+    const r = Math.min(11, span / 4.5);
+    const ym = Math.max(y1 + r * 2, Math.min(y2 - r * 2, yParent));
+
+    const xL = 2;
+    const xM = W * 0.52;
+    const xR = W;
+
+    const d = [
+      `M ${xR} ${y1.toFixed(1)}`,
+      `Q ${xM.toFixed(1)} ${y1.toFixed(1)} ${xM.toFixed(1)} ${(y1 + r).toFixed(1)}`,
+      `L ${xM.toFixed(1)} ${(ym - r).toFixed(1)}`,
+      `Q ${xM.toFixed(1)} ${ym.toFixed(1)} ${xL} ${ym.toFixed(1)}`,
+      `Q ${xM.toFixed(1)} ${ym.toFixed(1)} ${xM.toFixed(1)} ${(ym + r).toFixed(1)}`,
+      `L ${xM.toFixed(1)} ${(y2 - r).toFixed(1)}`,
+      `Q ${xM.toFixed(1)} ${y2.toFixed(1)} ${xR} ${y2.toFixed(1)}`
+    ].join(' ');
+
+    let dots = '';
+    kids.forEach(k => {
+      const card = k.firstElementChild || k;
+      const kr = card.getBoundingClientRect();
+      const yk = (kr.top + kr.height / 2 - colRect.top) / scale;
+      dots += `<circle cx="${(xR - 1).toFixed(1)}" cy="${yk.toFixed(1)}" r="2.2" fill="var(--brace)"/>`;
+    });
+
+    braceCol.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+      <path d="${d}" fill="none" stroke="var(--brace)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="0" y1="${ym.toFixed(1)}" x2="${xL}" y2="${ym.toFixed(1)}" stroke="var(--brace)" stroke-width="2"/>
+      ${dots}
+    </svg>`;
+  });
+}
+
+/* =====================================================================
+   事件绑定
+   ===================================================================== */
+function bindStageEvents(){
+  document.querySelectorAll('[data-toggle-book]').forEach(el => {
+    el.onclick = () => {
+      const id = el.dataset.toggleBook;
+      state.openBooks[id] = !state.openBooks[id];
+      saveState(); render();
+    };
+  });
+
+  document.querySelectorAll('[data-toggle-ch]').forEach(el => {
+    el.onclick = () => {
+      const id = el.dataset.toggleCh;
+      state.openChapters[id] = !state.openChapters[id];
+      saveState(); render();
+    };
+  });
+
+  document.querySelectorAll('[data-toggle-sec]').forEach(el => {
+    el.onclick = (e) => {
+      if(e.target.closest('[data-chk-sec]') || e.target.closest('[data-doubt-sec]')) return;
+      if(state.mask && e.target.closest('.maskable[data-peek]')) return;
+      const id = el.dataset.toggleSec;
+      state.openSections[id] = !state.openSections[id];
+      saveState(); render();
+    };
+  });
+
+  document.querySelectorAll('[data-chk-sec]').forEach(el => {
+    el.onclick = (e) => {
+      e.stopPropagation();
+      const id = el.dataset.chkSec;
+      state.done[id] = !state.done[id];
+      saveState(); render();
+    };
+  });
+
+  document.querySelectorAll('[data-doubt-sec]').forEach(el => {
+    el.onclick = (e) => {
+      e.stopPropagation();
+      const id = el.dataset.doubtSec;
+      if(id in state.doubts){
+        delete state.doubts[id];
+        showToast('已移出「不会清单」');
+      }else{
+        state.doubts[id] = '';
+        showToast('已加入「❓不会清单」，可随时一键复制发回讨论');
+      }
+      saveState(); render();
+    };
+  });
+
+  document.querySelectorAll('[data-note-sec]').forEach(inp => {
+    inp.onclick = e => e.stopPropagation();
+    inp.oninput = () => {
+      const id = inp.dataset.noteSec;
+      const val = inp.value;
+      if(val.trim() !== ''){
+        state.doubts[id] = val;
+      }else if(id in state.doubts){
+        state.doubts[id] = '';
+      }
+      saveState();
+      const cnt = Object.keys(state.doubts).length;
+      document.getElementById('doubtCnt').textContent = cnt;
+      document.getElementById('doubtDrawerBtn').classList.toggle('warn-on', cnt > 0);
+      const secCard = document.querySelector(`[data-toggle-sec="${id}"]`);
+      const flowCard = secCard ? secCard.closest('.flow-sec') : null;
+      const dBtn = document.querySelector(`[data-doubt-sec="${id}"]`);
+      const marked = id in state.doubts;
+      if(flowCard) flowCard.classList.toggle('doubt', marked);
+      else if(secCard) secCard.classList.toggle('doubt', marked);
+      if(dBtn){ dBtn.classList.toggle('on', marked); dBtn.textContent = marked ? '❓已标' : '❓不会'; }
+    };
+  });
+
+  document.querySelectorAll('[data-peek]').forEach(el => {
+    el.onclick = (e) => {
+      if(!state.mask || !el.classList.contains('maskable')) return;
+      e.stopPropagation();
+      el.classList.toggle('peek');
+    };
+  });
+}
+
+function resetFilters(){
+  state.filter = 'all';
+  state.search = '';
+  const si = document.getElementById('searchInput');
+  const msi = document.getElementById('mobileSearchInput');
+  if(si) si.value = '';
+  if(msi) msi.value = '';
+  saveState(); render();
+}
+window.resetFilters = resetFilters;
+
+/* =====================================================================
+   抽屉：不会清单 + 一键复制提问
+   ===================================================================== */
+function renderDoubtDrawer(){
+  const bd = document.getElementById('doubtBody');
+  const entries = getAllSections('all').filter(x => x.sec.id in state.doubts);
+  if(!entries.length){
+    bd.innerHTML = `<div class="empty-tip">目前还没有标记「❓不会」的考点。<br><br>手抄术语框架时，凡是卡壳的点直接点卡片上的 <b>「❓不会」</b>，这里会自动汇总，一键复制发给 NotebookLM / Gemini 或对话框讨论。</div>`;
+    return;
+  }
+  bd.innerHTML = entries.map(({ book, ch, sec }) => `
+    <div class="doubt-item">
+      <div class="di-hd">
+        <div class="di-title">❓ ${esc(sec.name)}</div>
+        <button class="btn-ghost" style="padding:2px 8px;font-size:11.5px" data-rm-doubt="${sec.id}">移除</button>
+      </div>
+      <div class="di-ch">${book.icon} ${esc(book.shortName)} · ${esc(ch.title)} · ${esc(sec.exam)}</div>
+      <textarea data-drawer-note="${sec.id}" placeholder="可补充具体卡壳点（选填）…">${esc(state.doubts[sec.id] || '')}</textarea>
+    </div>
+  `).join('');
+
+  bd.querySelectorAll('[data-rm-doubt]').forEach(b => {
+    b.onclick = () => {
+      delete state.doubts[b.dataset.rmDoubt];
+      saveState(); render(); renderDoubtDrawer();
+    };
+  });
+  bd.querySelectorAll('[data-drawer-note]').forEach(ta => {
+    ta.oninput = () => {
+      state.doubts[ta.dataset.drawerNote] = ta.value;
+      saveState();
+    };
+  });
+}
+
+function buildDoubtPrompt(){
+  const entries = getAllSections('all').filter(x => x.sec.id in state.doubts);
+  if(!entries.length) return '';
+  const lines = [
+    '我在抄写 434 大括号术语框架时，以下这几个考点还不太明白，请先用通俗生活大白话讲透，再给考场规范术语与因果递推表达：',
+    ''
+  ];
+  entries.forEach(({ book, ch, sec }, idx) => {
+    const note = (state.doubts[sec.id] || '').trim();
+    lines.push(`${idx + 1}. 【${book.shortName} · ${ch.title}】${sec.name}（${sec.exam}）${note ? ' —— 具体困惑：' + note : ''}`);
+  });
+  return lines.join('\n');
+}
+
+function openDrawer(which){
+  document.getElementById('drawerMask').classList.add('open');
+  document.getElementById('doubtDrawer').classList.toggle('open', which === 'doubt');
+  document.getElementById('tplDrawer').classList.toggle('open', which === 'tpl');
+  if(which === 'doubt') renderDoubtDrawer();
+}
+function closeDrawers(){
+  document.getElementById('drawerMask').classList.remove('open');
+  document.getElementById('doubtDrawer').classList.remove('open');
+  document.getElementById('tplDrawer').classList.remove('open');
+}
+
+let toastTimer = null;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* =====================================================================
+   顶栏 & 移动端底栏交互绑定
+   ===================================================================== */
+function toggleViewMode(){
+  const cur = getEffectiveView();
+  const next = cur === 'flow' ? 'tree' : 'flow';
+  state.viewMode = next;
+  saveState(); render();
+  showToast(next === 'flow' ? '📱 已切换为纵向速览背诵流' : '🌳 已切换为横向大括号思维树（支持双指/手指拖拽）');
+}
+
+function togglePlainMode(){
+  state.showPlain = !state.showPlain;
+  saveState(); render();
+  showToast(state.showPlain ? '💬 已显示通俗白话旁白' : '已隐藏通俗旁白，只看纯规范术语');
+}
+
+function toggleMaskMode(){
+  state.mask = !state.mask;
+  saveState(); render();
+  showToast(state.mask ? '🙈 背诵遮罩已开：点任意模糊块即可揭晓' : '已关闭背诵遮罩');
+}
+
+document.querySelectorAll('.lvl-btn, .m-lvl-btn').forEach(btn => {
+  btn.onclick = () => {
+    const lvl = Number(btn.dataset.lvl);
+    applyGlobalLevel(state, lvl);
+    saveState(); render();
+    const tips = {
+      1: 'L1：先看四大模块书名全局',
+      2: 'L2：展开各册规范章节框架',
+      3: 'L3：展开全部小节术语（速览骨架最佳）',
+      4: 'L4：全展开因果箭头链 + 关键词 + 通俗白话'
+    };
+    showToast(tips[lvl]);
+  };
+});
+
+document.querySelectorAll('.bpill').forEach(btn => {
+  btn.onclick = () => {
+    state.activeBook = btn.dataset.book;
+    if(state.activeBook !== 'all'){
+      state.openBooks[state.activeBook] = true;
+    }
+    saveState(); render();
+  };
+});
+
+document.querySelectorAll('.pill').forEach(btn => {
+  btn.onclick = () => {
+    state.filter = btn.dataset.filter;
+    saveState(); render();
+  };
+});
+
+document.querySelectorAll('.zoom-btn').forEach(btn => {
+  btn.onclick = () => {
+    state.zoom = Number(btn.dataset.zoom);
+    saveState(); render();
+  };
+});
+
+const searchInputs = [document.getElementById('searchInput'), document.getElementById('mobileSearchInput')].filter(Boolean);
+searchInputs.forEach(inp => {
+  inp.value = state.search;
+  inp.oninput = (e) => {
+    state.search = e.target.value;
+    searchInputs.forEach(other => { if(other !== inp) other.value = state.search; });
+    saveState(); render();
+  };
+});
+
+document.getElementById('plainBtn').onclick = togglePlainMode;
+document.getElementById('maskBtn').onclick = toggleMaskMode;
+if(document.getElementById('viewToggleBtn')) document.getElementById('viewToggleBtn').onclick = toggleViewMode;
+if(document.getElementById('mPlainBtn')) document.getElementById('mPlainBtn').onclick = togglePlainMode;
+if(document.getElementById('mMaskBtn')) document.getElementById('mMaskBtn').onclick = toggleMaskMode;
+if(document.getElementById('mViewBtn')) document.getElementById('mViewBtn').onclick = toggleViewMode;
+
+document.getElementById('doubtDrawerBtn').onclick = () => openDrawer('doubt');
+document.getElementById('tplBtn').onclick = () => openDrawer('tpl');
+document.getElementById('drawerMask').onclick = closeDrawers;
+document.getElementById('closeDoubtBtn').onclick = closeDrawers;
+document.getElementById('closeTplBtn').onclick = closeDrawers;
+document.getElementById('closeTplBtn2').onclick = closeDrawers;
+
+document.getElementById('clearDoubtBtn').onclick = () => {
+  if(!Object.keys(state.doubts).length) return;
+  state.doubts = {};
+  saveState(); render(); renderDoubtDrawer();
+  showToast('已清空不会清单');
+};
+
+document.getElementById('copyDoubtBtn').onclick = async () => {
+  const txt = buildDoubtPrompt();
+  if(!txt){ showToast('清单为空，先点卡片上的「❓不会」标记'); return; }
+  try{
+    await navigator.clipboard.writeText(txt);
+    showToast('✅ 已复制，直接粘到 NotebookLM / 对话框讨论');
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('✅ 已复制，直接粘到 NotebookLM / 对话框讨论');
+  }
+};
+
+window.addEventListener('resize', () => {
+  const cur = getEffectiveView();
+  if(cur !== lastEffectiveView){
+    render();
+  }else if(cur === 'tree'){
+    requestAnimationFrame(drawAllBraces);
+  }
+});
+
+// 初始渲染
+render();
+</script>
+</body>
+</html>
