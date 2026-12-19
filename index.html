@@ -69,6 +69,8 @@ button{cursor:pointer;border:none;background:none}
 .tool-btn:hover{border-color:#b8c7e6;background:#f8faff;color:var(--pri)}
 .tool-btn.on{background:var(--pri-soft);border-color:var(--pri);color:var(--pri)}
 .tool-btn.warn-on{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.tool-btn.improv-btn{background:#f5f3ff;border-color:#c4b5fd;color:#6d28d9}
+.tool-btn.improv-btn:hover{background:#ede9fe;border-color:#7c3aed;color:#5b21b6}
 .tool-btn .cnt{
   display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;
   border-radius:99px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;
@@ -362,6 +364,16 @@ body.mask-on .maskable.peek{
 }
 .tpl-card h3{margin:0 0 6px;font-size:13.5px;color:var(--pri)}
 .tpl-card p{margin:0;font-size:12.5px;line-height:1.65;color:#334155;white-space:pre-line}
+.improv-card{
+  border:1px solid #ddd6fe;border-left:4px solid #7c3aed;border-radius:10px;
+  padding:11px 13px;margin-bottom:11px;background:#fcfaff;
+}
+.improv-card h3{margin:0 0 6px;font-size:13.5px;color:#5b21b6}
+.improv-card p{margin:0;font-size:12.5px;line-height:1.68;color:#334155;white-space:pre-line}
+.improv-tip{
+  padding:9px 11px;border-radius:9px;background:#fffbeb;border:1px dashed #f59e0b;
+  font-size:12px;line-height:1.6;color:#78350f;margin-bottom:11px;font-weight:600;
+}
 
 .toast{
   position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
@@ -580,6 +592,7 @@ body.hide-plain .flow-aside{display:none !important}
     <button id="viewToggleBtn" class="tool-btn" title="切换横向大括号树与纵向速览流">📱 速览流</button>
     <button id="plainBtn" class="tool-btn on" title="切换显示或隐藏通俗大白话旁白">💬 旁白解释：开</button>
     <button id="maskBtn" class="tool-btn" title="模糊核心细节，点击可单独揭晓自检">🙈 默写遮罩</button>
+    <button id="improvBtn" class="tool-btn improv-btn" title="考场遇陌生题/分析影响/时政新题的万能结构化扩写公式">🧠 瞎编不是乱编</button>
     <button id="tplBtn" class="tool-btn" title="查看主观题考场作答模板">⚡ 模板</button>
     <button id="doubtDrawerBtn" class="tool-btn">❓ 不会 <span id="doubtCnt" class="cnt">0</span></button>
   </div>
@@ -687,6 +700,71 @@ TNI = (国外资产/总资产 + 国外销售额/总销售额 + 国外雇员数/�
   </div>
   <div class="drawer-ft">
     <button id="closeTplBtn2" class="btn-pri">关闭</button>
+  </div>
+</aside>
+
+<!-- 瞎编不是乱编：考场结构化扩写与急救抽屉 -->
+<aside id="improvDrawer" class="drawer" aria-label="瞎编不是乱编：考场万能扩写框架">
+  <div class="drawer-hd">
+    <h2>🧠 瞎编不是乱编 · 考场万能扩写库</h2>
+    <button class="btn-ghost" style="padding:4px 10px" id="closeImprovBtn">关闭</button>
+  </div>
+  <div class="drawer-bd">
+    <div class="improv-tip">💡 核心心法：434 主观题不考逐字背书，考的是「概念归位 + 多维分点 + 术语包装」。只要知道它在哪本书、干什么用，套下面骨架分 ①②③④ 写满，就能把 1 句话安全扩成 10 分简答 / 20 分论述！</div>
+
+    <div class="improv-card">
+      <h3>一、凡问「分析影响 / 效应 / 意义 / 评价」→ 三层剥洋葱 + 辩证两刀</h3>
+      <p>① 宏观（国家/世界层面）：经济增长与就业、国际收支与汇率稳定、产业结构升级、多边/区域经贸规则话语权。
+② 中观（行业/产业链层面）：行业竞争与优胜劣汰、规模经济与技术外溢效应、全球供应链效率与安全韧性。
+③ 微观（企业/消费者层面）：企业生产成本/盈利空间/风险敞口；消费者福利（价格更低 + 产品选择更多样）。
+④ 辩证收尾（阅卷最爱加分点）：坚持一分为二——「短期阵痛 vs 长期升级」「效率提升 vs 风险传染」「发达国家受益 vs 发展中国家承压」。</p>
+    </div>
+
+    <div class="improv-card">
+      <h3>二、凡问「为什么产生 / 动因 / 影响因素」→ 抓 4 个抽屉</h3>
+      <p>① 逐利与成本动机：降低要素/交易/税负成本、扩大市场份额、获取规模经济或利差汇差。
+② 技术与要素基础：劳动生产率与技术差距、要素禀赋差异、数字技术与物流通信降费、产品差异化需求。
+③ 制度与壁垒驱动：绕开关税/非关税壁垒、利用东道国政策优惠、监管差异或税收套利。
+④ 竞争与风险管理：防御性跟随竞争对手、抢占行业技术标准、多元化分散地缘与汇率风险。</p>
+    </div>
+
+    <div class="improv-card">
+      <h3>三、凡问「对策 / 建议 / 我国或企业如何应对」→ 三主体闭环</h3>
+      <p>① 政府宏观层面：完善国内法规与市场化/法治化营商环境；积极参与多边与区域规则谈判（WTO / RCEP / 数字贸易规则）；加强跨境金融监管与宏观政策托底。
+② 行业中观层面：搭建产学研协同创新平台；推动自主技术与绿色标准制定；发挥行业协会预警、信息共享与反倾销应诉作用。
+③ 企业微观层面：加大研发向高附加值升级；推进市场、产能与供应链多元化；善用外汇衍生品与海外投资保险避险；坚持合规与深度本土化经营。</p>
+    </div>
+
+    <div class="improv-card">
+      <h3>四、凡问「比较 A 与 B 异同 / 优缺点」→ 五维尺 + 镜像法</h3>
+      <p>遇到固定 vs 浮动、绿地 vs 并购、远期 vs 期货、标准化 vs 差异化，直接按 5 把尺子切：
+① 成本与前期投入　② 控制权与灵活性　③ 速度与进入门槛　④ 风险敞口大小　⑤ 适用条件/企业阶段。
+★ 镜像偷懒术：A 的优点，反过来写往往就是 B 的缺点！（先答定义，再分点对照，最后加 1 句「应根据企业实力与外部环境动态权衡选择」。）</p>
+    </div>
+
+    <div class="improv-card">
+      <h3>五、时政新壳子「一键借壳搬弹药」（新瓶装旧酒）</h3>
+      <p>▶ 遇【关税战 / 碳关税 / 出口管制】：搬「有效保护率 + 绿色/技术非关税壁垒 + WTO 非歧视原则 + 企业水平 FDI 绕壁垒与市场多元化」。
+▶ 遇【跨境电商 / AI 外贸 / 数字贸易】：搬「规模经济 + 产业内贸易 + 降交易成本 + 信息技术赋能供应链透明度 + 数据安全与国际规则」。
+▶ 遇【美联储利率变动 / 汇率大波动 / 人民币国际化】：搬「汇率影响因素 + 利率平价 + 蒙代尔不可能三角 + 离岸金融市场 + 三类外汇风险管理」。
+▶ 遇【中企出海 / 供应链安全与去风险】：搬「OLI 范式 + 水平/垂直 FDI 动机 + 政治风险五防线（合多本绕保）+ JIT 向韧性供应链演进」。</p>
+    </div>
+
+    <div class="improv-card">
+      <h3>六、陌生名解 3 句保命公式 + 考纲最后 6 个边角焊缝</h3>
+      <p>【拆字保命法】把陌生词归进「贸易/投资/金融/运营」四个抽屉：① 拆字定性（谁在什么领域为啥采取的制度/策略）；② 拆 2 个核心要素或分类；③ 补 1 句经济意义与局限（绝不留白！）。
+
+【顺手焊死考纲最后 6 个冷门边角词】
+1. 外汇倾销：故意压低本币对外汇率（前提：对外贬值幅度 > 国内物价涨幅，且他国未同等报复），低价扩出口抢占市场。
+2. TRIPS（知识产权保护）：WTO《与贸易有关的知识产权协定》，设最低保护标准并适用非歧视原则；激励创新但抬高发展中国家技术/用药成本。
+3. 国际技术贸易与劳务合作：专利/专有技术/商标的跨国许可转让（无形、定价难、易外溢）；对外工程承包与劳务输出。
+4. 国际金融创新：规避管制与转移风险的新工具（衍生品、资产证券化、金融科技 FinTech）；提效率但也加杠杆、放大系统性风险。
+5. 国际金融体系改革：破解美元单极与特里芬难题→储备多元化（SDR/人民币国际化）、提高新兴国家 IMF 份额话语权、强化全球金融监管与安全网。
+6. 跨国会计差异：IFRS（原则导向）vs US GAAP（规则导向）；根源在法律体系、融资模式（股市 vs 银行）、税法绑定程度与通胀水平。</p>
+    </div>
+  </div>
+  <div class="drawer-ft">
+    <button id="closeImprovBtn2" class="btn-pri">收下底牌，关闭</button>
   </div>
 </aside>
 
@@ -3912,12 +3990,16 @@ function openDrawer(which){
   document.getElementById('drawerMask').classList.add('open');
   document.getElementById('doubtDrawer').classList.toggle('open', which === 'doubt');
   document.getElementById('tplDrawer').classList.toggle('open', which === 'tpl');
+  const imp = document.getElementById('improvDrawer');
+  if(imp) imp.classList.toggle('open', which === 'improv');
   if(which === 'doubt') renderDoubtDrawer();
 }
 function closeDrawers(){
   document.getElementById('drawerMask').classList.remove('open');
   document.getElementById('doubtDrawer').classList.remove('open');
   document.getElementById('tplDrawer').classList.remove('open');
+  const imp = document.getElementById('improvDrawer');
+  if(imp) imp.classList.remove('open');
 }
 
 let toastTimer = null;
@@ -4010,10 +4092,13 @@ if(document.getElementById('mViewBtn')) document.getElementById('mViewBtn').oncl
 
 document.getElementById('doubtDrawerBtn').onclick = () => openDrawer('doubt');
 document.getElementById('tplBtn').onclick = () => openDrawer('tpl');
+if(document.getElementById('improvBtn')) document.getElementById('improvBtn').onclick = () => openDrawer('improv');
 document.getElementById('drawerMask').onclick = closeDrawers;
 document.getElementById('closeDoubtBtn').onclick = closeDrawers;
 document.getElementById('closeTplBtn').onclick = closeDrawers;
 document.getElementById('closeTplBtn2').onclick = closeDrawers;
+if(document.getElementById('closeImprovBtn')) document.getElementById('closeImprovBtn').onclick = closeDrawers;
+if(document.getElementById('closeImprovBtn2')) document.getElementById('closeImprovBtn2').onclick = closeDrawers;
 
 document.getElementById('clearDoubtBtn').onclick = () => {
   if(!Object.keys(state.doubts).length) return;
